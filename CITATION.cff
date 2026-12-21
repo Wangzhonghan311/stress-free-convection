@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying preprint."
+title: "Heat transport in stress-free Rayleigh–Bénard convection at infinite Prandtl number"
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+    orcid: "https://orcid.org/0009-0005-0318-3804"
+version: "1.0.0"
+date-released: 2026-12-21
+url: "https://wangzhonghan311.github.io/research/stress-free-convection/"
+repository-code: "https://github.com/Wangzhonghan311/stress-free-convection"
+doi: "10.5281/zenodo.25467217"

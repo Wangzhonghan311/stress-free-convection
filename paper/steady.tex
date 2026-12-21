@@ -1,0 +1,313 @@
+\section{A stationary limit from the plate}
+
+Write $N=Nu$, $R=Ra$. In unit-height variables $-\Delta u+\nabla p=RTe_z$, $\nabla\cdot u=0$, $u\cdot\nabla T=\Delta T$, and $u=(U,w)$ with $w=U_z=0$ at both plates, $T=1$ below and $0$ above. The mean horizontal velocity is zero. We take smooth solutions. Horizontal integrals are normalized in mean quantities. The maximum principle gives $0\le T\le1$. The vertical heat current has horizontal mean $N$ at every height. Testing the equations by $u,T$ gives the total kinetic and thermal gradient energies $R(N-1)$ and $N$.
+
+We first establish a coarse estimate that fixes the scale of the limit. All volume norms here use the normalized horizontal integral. Testing the Stokes equation by $-\Delta u$ gives $\|\Delta u\|_2\le R$. Indeed, $\Delta u$ is divergence free and has zero normal trace since $w_{xx}=0$ and $w_{zz}=-U_{xz}=0$ at the plates. Thus $\|w_{zz}\|_2\le R$ by the sine expansion. For each $x$, $w_z$ has zero vertical mean. Integrating the derivative of $w_z^2$ from a zero and applying Cauchy--Schwarz gives
+\[
+\sup_z\|w_z(\cdot,z)\|_{2,x}^2\le 2\|w_z\|_2\|w_{zz}\|_2\le 2(RN)^{1/2}R.
+\]
+For $N\ge2$, average the heat current over $0<z<d=2/N$. Since $0\le T\le1$ and $w$ vanishes on the bottom, $N\le1/d+C d R^{3/4}N^{1/4}$. It follows that $N=O(R^{3/7})$ as $R\to\infty$, independently of the period.
+
+Suppose along a sequence $R\to\infty$ that $N\ge cR^{2/5}$. Use units of length $h=N^2/R$ and velocity $N^2h$, leaving temperature unscaled. Put
+\begin{equation*}
+L=1/h,\quad \eta=R/N^3,\qquad E=R^2/N^5=\eta L.
+\end{equation*}
+Then $L\to\infty$, $\eta\to0$, $E$ is bounded. Here and below use $u=(\psi_z,-\psi_x)$ in the new units, $\psi=0$ on the plates. The horizontal mean of $U$ is zero at each height. The equations and budgets are
+\begin{equation*}
+\Delta^2\psi=T_x,\quad \psi_{zz}|_{\rm walls}=0,\quad u\cdot\nabla T=\eta^2\Delta T,\qquad
+\mathbb{E}\int_0^L |D^2\psi|^2 dz\le E,\quad
+\mathbb{E}\int_0^L\eta|\nabla T|^2 dz=1.
+\end{equation*}
+The random horizontal origin is uniform over a period of the lifted solution on the line. $\mathbb{E}$ includes this randomness. In particular the nonnegative flux measure $q=-\eta T_z(x,0)\,dx$ has intensity one, meaning expected mass one per unit length. Write $V=\psi_z(\cdot,0)$.
+
+On unit squares $Q$ with a fixed enlargement $Q^*$ the local estimates, also up to the wall, are
+\begin{equation*}
+\|D^2\psi\|_{C^{0,1/2}(Q)}\le C(1+\|D^2\psi\|_{L^2(Q^*)}).
+\tag{1}
+\end{equation*}
+Use the odd reflection of both fields at zero, which satisfies the equation distributionally since $\psi=\psi_{zz}=0$. For example, solve for the local forcing by convolution of the derivative of the plane biharmonic fundamental solution with a cut-off bounded temperature. Its second derivatives have kernels bounded by $C/|X|$, with derivatives bounded by $C/|X|^2$ on bounded sets away from zero, giving modulus $Cr(1+|\log r|)$. Apply interior estimates to the remaining biharmonic second derivatives. In particular $\mathbb{E}\sup_{[0,1]}|V'|^2\le C$. We never assume tightness of $V$ from this bound.
+
+\subsection*{Large wall speeds carry little flux in the limit}
+
+For a smooth test near the lower wall, the equation gives
+\begin{equation*}
+\int \tau(x,0)\,dq=\int (\eta\nabla T\cdot\nabla\tau-\eta^{-1}T u\cdot\nabla\tau)\,dx\,dz .
+\tag{2}
+\end{equation*}
+Use compact horizontal support or take per-period means. If $W$ is $V$ convolved with a smooth probability bump of width $r\ge1$,
+\begin{equation*}
+\|V-W\|_2\le C\sqrt r,\qquad \|W'\|_2\le C/\sqrt r,
+\tag{3}
+\end{equation*}
+for fixed $r$, $L>2r$. Here the norm includes expectation. To compare two values a distance at most $r$ apart, go vertically to $z\in[r,2r]$, horizontally across and back down. Integrating in $z$ with mass one and applying Cauchy-Schwarz bounds the squared increment by $CrE$. Use cancellation for the differentiated bump.
+
+Take $A\ge1$, $M\ge1$, $\lambda=(W^2+M^2)^{1/2}$ and use
+\begin{equation*}
+\tau=\rho(W/M)\,g(\psi/(\eta A\lambda))\,\chi(z/(\eta A)),
+\end{equation*}
+where $\rho$ vanishes up to absolute argument 1 and equals one from 2 on, $g=1$ near zero with support in $(-1/10,1/10)$, and $\chi=1$ up to one and vanishes from two on. Use smooth cutoffs valued in $[0,1]$. In $z\le2\eta A$ one has
+\begin{equation*}
+|U-V|+|\psi/z-V|+|w|\le C z K(x),\qquad \mathbb{E} K^2\le C
+\end{equation*}
+by (1). In (2) the diffusive term costs at most $(\mathbb{E}\int\eta|\nabla\tau|^2)^{1/2}$, bounded by
+$C A^{-1/2}(1+\sqrt r/M+O(\eta A/M))+C\eta\sqrt A\|W'\|_2/M$
+by the product rule. Advection of $\psi$ is zero. Derivatives hitting $W$ cost at most $CA\|W'\|_2(1+(\sqrt r+\eta A)/M)$, using $|U|/\lambda\le 1+(|V-W|+C\eta A K)/M$. In the term from $\chi'$ the simultaneous cutoffs require $|W|\ge M$ and $|\psi/z|\le \lambda/10$, hence $|V-W|+C\eta A K\ge c M$. Its cost is bounded by $CA$ times the expectation of $K$ on this event. Thus the limiting upper bound on the flux with $|W|\ge2M$ tends to zero by choosing first $A$ large, then $r$, then $M$.
+
+\subsection*{Retaining positive intensity}
+
+Write $q(I)$ for mass on an interval. Taking a fixed compact horizontal cutoff in (2) and a vertical cutoff $\chi(z/\eta)$, with the diffusion integrated by parts onto the test, gives
+\begin{equation*}
+q([j,j+1])\le C(1+|V(j)|+K_j),\qquad \mathbb{E} K_j^2\le C ,
+\tag{4}
+\end{equation*}
+where $K_j$ controls (1) on a fixed enlargement. In this integration the bottom temperature and the normal derivative of the test supply a bounded boundary term. Consequently the expected mass on $[0,1]$ restricted to $|V(0)|>P$ can be made arbitrarily small uniformly in the tail of the sequence. Indeed use the preceding estimate on $\{|W|\ge2M\}$ and on the remainder note that
+$|V(0)|\le 2M+|V(0)-W(0)|+\sup_{[0,1]}|W'|$
+if there is even one point with $|W|<2M$. The right side has bounded second moment at fixed $r,M$ by (3) and (1). Apply (4).
+
+Use the unit ball of $L^\infty$ in its weak-star topology on each compact box. It is compact metrizable by separability of $L^1$. Together with local $C^2$ convergence, the extended line and the vague spaces of positive Radon measures these give a countable product of Polish spaces, using compatible restrictions on an exhaustion. Further countably many random measures below can be extracted jointly by the same tightness argument. Weak-star restrictions agree since tests extend by zero. For measures use the vague topology on the entire locally compact space, equivalently test by compactly supported continuous functions in the exhaustion interiors. All subsequent conditioning is on the limiting law.
+Extract joint weak limits in law on compact sets of $V(0)$ in the extended line, $\psi-z V(0)$ in $C^2$, $T$ weak-star on bounded sets, and $q$ vaguely. The bounds (1)--(4) give tightness, including for any fixed compact interval. The event that the limiting $V(0)$ is finite is invariant under horizontal translation by local increment bounds. On this event use the actual limiting $\psi$. For any compact nonnegative horizontal test the limiting expected $q$ mass on this event is the original expectation. To see this, first insert a continuous cutoff in $V(0)$ of compact support, use uniform integrability from (4), then remove the cutoff by the tail bound. Hence there is positive probability of the finite event, and conditioning on it gives a stationary law with positive finite flux intensity. The same construction permits countably many further nonnegative random measures of uniformly bounded intensities, by diagonal extraction. We can work in an almost surely locally convergent representation by the Skorokhod representation theorem, using the metrizable local spaces just specified.
+
+In this stationary law on the half-plane, $\mathbb{E}\int_0^\infty |D^2\psi|^2<\infty$, the Stokes equation and (1) persist, and
+\begin{equation*}
+\operatorname{div}(Tu)=0,\qquad
+\int \beta\,dq \le C\left(A^{-1}\int\beta\,dx+
+ A\int(\beta|V'|+|\beta'|\,|V|)\,dx\right)
+\tag{5}
+\end{equation*}
+for smooth compact $\beta\ge0$ and any $A\ge1$. The interior equation follows by testing the original one, with diffusion integrated onto the test. For (5) take $\beta\chi(z/(A\eta))$ in (2), moving both diffusion derivatives onto the test. The vertical derivative of $w$ tends to $-V'$ at the plate. Horizontal diffusion is $O(A\eta^2\|\beta''\|_1)$. These assertions hold simultaneously by separability. In particular on a sample with $V$ constant the asymptotic flux per unit length must be zero, by a cutoff on $[-m,m]$ supported in $[-2m,2m]$ with bounded total variation, first sending $m$ then $A$ to infinity.
+
+
+\section{When no open contour is accessible}
+
+In the closed half-plane write $\mathcal{G}$ for the union of components of $\{|\psi|+|\nabla\psi|>0\}$ meeting the plate. Paths in this open set relative to the half-plane can be chosen piecewise smooth and transverse to their crossings of $\psi=0$. A \textbf{regular contour} means a connected component of a regular level at a nonzero value. It is either a simple closed curve or a properly embedded line. Indeed it is a closed embedded one-dimensional manifold without boundary and cannot approach the plate on compact sets.
+
+The limiting $T$ is constant inside every simple closed regular contour. To prove this, take an annular collar of nearby closed curves with the level value as one coordinate. On any smaller collar there is a uniform local $H^1$ bound on the approximating temperatures. In fact use a cutoff $\xi$ of the approximating stream value supported in the collar, extended by zero, and test the steady thermal equation by $\xi^2 T$ there. The advective contribution vanishes and
+$\int \xi^2|\nabla T|^2\le 4\int|\nabla \xi|^2$.
+The construction is valid by $C^2$ convergence and nonvanishing gradient on the collar. Thus the limit in the collar is locally $H^1$, and by (5) has constant trace on almost every one of its regular circles. Use fixed level coordinates of the limit. After a further subsequence the approximations converge in $L^2$ on almost every circle of a smaller collar. On almost every circle the lower limit of their squared tangential derivative norms is finite by Fatou. Choose one such circle exterior to the specified contour and take the subsequence realizing the finite lower limit. The $L^2$ bound of the arclength derivative controls oscillation over an arc of length $b$ by $C\sqrt b$ by Cauchy--Schwarz. Equicontinuity and $L^2$ convergence give uniform convergence on this fixed circle. Write $c$ for that constant trace and $C$ for this fixed exterior circle. Each approximating temperature solves the advection--diffusion equation with strictly positive diffusivity. The elliptic maximum principle therefore gives
+\[
+ \sup_{\operatorname{int} C}|T_j-c|\le\sup_C |T_j-c|\longrightarrow0 .
+\]
+Weak-star convergence identifies $T=c$ almost everywhere inside. No maximum principle for the transport limit is needed. This is a deterministic implication of the convergence and can be repeated with different subsequences.
+
+For some stationary component with positive flux there must be an accessible noncompact contour. Here are the details avoiding any need to assume ergodicity. Use the almost sure intensity of $q$ given by the ergodic theorem and restrict to samples with positive intensity. Suppose first that, on a positive-probability invariant subset, no noncompact regular contour in $\mathcal{G}$ exists. At each point of $\mathcal{G}$ with $\psi\ne0$ choose an intermediate regular value of that sign between zero and its value. Travel to it from the plate by a path in $\mathcal{G}$ transverse to that level. There are finitely many crossings by compactness and transversality. At least one of the closed contours met encloses the point, by parity. Thus $T$ is locally constant wherever $\psi\ne0$ in $\mathcal{G}$.
+
+We use the following estimate on any of the stationary laws above, without assuming $\mathbb{E} V^2<\infty$. On an interval $I$ of length $D$ the quantity
+\begin{equation*}
+D^{-2}\int_I |V|^2 \longrightarrow 0 \quad\text{in probability as }D\to\infty .
+\tag{6}
+\end{equation*}
+Indeed increments at distances $\le D$ have expected squares $o(D)$ uniformly. Use the argument for (3), splitting the two vertical legs at a fixed height $M$. Their squared costs are at most $C M\mathbb{E}\int_0^M |D^2\psi|^2+C D\mathbb{E}\int_M^\infty |D^2\psi|^2$, with the horizontal leg bounded by the latter term for $D>M$. Now integrate the increment from the left endpoint and use that the endpoint value is finite almost surely. The same vertical splitting gives
+\begin{equation*}
+\mathbb{E}\int_0^D\left(\frac{|\nabla\psi-V e_z|^2}{D^2}
+          +\frac{|\psi-zV|^2}{D^4}\right) dz=o(1).
+\tag{7}
+\end{equation*}
+Here $w=0$ at zero.
+
+Put $b=\psi$ on $\mathcal{G}$, zero elsewhere. This is locally $H^2$, with first and second weak derivatives those of $\psi$ on $\mathcal{G}$ and zero elsewhere. The traces of the function and gradient vanish at the interior boundary. Equivalently, restriction of each locally Lipschitz function that vanishes on this boundary followed by extension by zero is locally Lipschitz, and the derivative vanishes almost everywhere on its zero set. Test Stokes with $\chi^2 b$ for a smooth compact cutoff on the closed half-plane. Its trace vanishes. The forcing term $-\int T\partial_x(\chi^2 b)$ is zero by the constancy just proved, integrating over the intervals on each horizontal slice where $b\ne0$. Green's formula gives $\int\Delta\psi\,\Delta(\chi^2b)=0$, with no plate term since $\Delta\psi=0$ there. This formula also follows by odd reflection and approximation.
+Take $\chi=1$ on $[-D,D]\times[0,D]$, supported in the double box with derivatives of orders one and two bounded by $C/D$ and $C/D^2$. Expanding the identity and using (6),(7) and bounded expected energy per width shows $\int\chi^2|\Delta b|^2=o(D)$ in probability. Consequently $\int|D^2(\chi b)|^2=o(D)$ in probability by odd extension and the full-space identity for compactly supported $H^2$ functions. The spatial ergodic theorem on every fixed lower strip forces $D^2 b=0$ almost surely. Thus $V=b_z(\cdot,0)$ is constant, contradicting (5).
+
+It follows that we may choose a deterministic nonzero regular value with positive probability of an accessible noncompact contour on a positive-intensity event. For clarity, if such a line exists at a level $s>0$, it belongs to an unbounded component of $\{\psi>s'\}$ for every $0<s'<s$. For regular $s'$ travel from the plate to this line in $\mathcal{G}$. If all level crossings were closed loops, the endpoint would be enclosed by one, impossible for this unbounded component. The negative sign is treated by reversal. Hence the set of admissible values has positive length on such a sample. Use Sard's theorem, Fubini and, if necessary, replace $\psi$ by $-\psi$. We write $s>0$ and now the equations can have a common sign $\sigma=\pm1$, with $\Delta^2\psi=\sigma T_x$, $u=\sigma(\psi_z,-\psi_x)$. Choose $s$ regular also on every positive integer horizontal height and on each integer vertical line, almost surely. Exclude also the values at all integer grid vertices, a countable set on each sample, using Fubini again. For every fixed integer $D$ the intersections on the designated compact grid segments are then almost surely finite. No moment bound on their number is needed.
+All contour events here can be expressed by countable local tests. In regular charts follow a level arc through finite rational boxes. Reaching every larger box is the noncompact condition. Accessibility uses polygonal paths, transversality and compact subarcs. Alternatively these choices may be made in the completed probability space.
+
+\section{A bound on the heat entering below an arc}
+
+We return temporarily to the approximating fields. For each sufficiently large integer $D$ choose fixed $B\ge\sqrt D$, $A\ge B$, put $b_0=\eta A$, $F=\psi/z$ and introduce
+\begin{equation*}
+\tau=g(\psi/b_0)\rho(F/B).
+\end{equation*}
+Here $g,\rho$ equal one up to absolute argument one and vanish at two, with bounded derivatives. This new $\rho$ is a low-speed cutoff. Let $m_D$ first denote the projection to the $x$ axis, from $0<z<D$, of the nonnegative density
+\begin{equation*}
+\eta|\nabla T|\,|\nabla\tau|+\eta^{-1}|u\cdot\nabla\tau|.
+\end{equation*}
+We show that for any $\delta>0$, parameters can be chosen with
+\begin{equation*}
+\sqrt D\le B\le A\le C_\delta\sqrt D,\qquad
+\limsup\mathbb{E} m_D([0,1])\le\delta.
+\tag{8}
+\end{equation*}
+All limits over the approximations are taken first, at fixed $D,A,B$.
+
+Indeed $\mathbb{E}\int|\nabla F|^2\le4E$ by the $L^2$ Hardy inequality applied to $F=\int_0^1 U(x,tz)\,dt$. Also
+\begin{equation*}
+\mathbb{E}\int_0^D{\mathbf{1}}_{|\psi|\le 2b_0,\ |F|\le 2B}|\nabla\psi|^2 dz
+ \le C b_0(B+\sqrt{DE})+C(b_0/B)^2 E .
+\tag{9}
+\end{equation*}
+On $z<r=b_0/B$ use $\nabla\psi=F e_z+z\nabla F$. For the rest integrate by parts with $\psi$ clipped to $[-2b_0,2b_0]$ on $r<z<D$, without restricting $F$. The bulk costs $C b_0\sqrt{DE}$. Put $e(x)=\int_0^D |D^2\psi|^2 dz$. At the two bounding heights replace $\psi_z$ by $V$ at cost $C b_0\sqrt{D e(x)}$. The two clipped factors agree whenever $|V|>2B+\sqrt{D e(x)}$, since $|F-V|\le \sqrt{D e(x)}$. This bounds the remaining trace difference as claimed. Thus the diffusive part costs at most $C((B+\sqrt D)/A)^{1/2}+o(1)$ in mean.
+
+Advection differentiates only $\rho$, and $u\cdot\nabla F=-wF/z$. Its contribution is confined to $z\le 2b_0/B$, with $B\le|F|\le2B$. Using (1) and local convergence of the Taylor expansion at zero in mean, its expectation is at most
+\begin{equation*}
+C(A/B)\,\mathbb{E}[|V'|{\mathbf{1}}_{B/2\le |V|\le 3B}]+o(1).
+\end{equation*}
+Indeed $|w|/z$ differs from $|V'|$ by at most $C\sqrt z K$ by (1), and $|F-V|\le zK$ with $K$ bounded in second moment. Take $A/B$ sufficiently large, then choose $B$ among a sufficiently long fixed list $4^j\sqrt D$. The bands have bounded overlap and $\mathbb{E}|V'|\le C$. Take common subsequences on which choices stabilize or the individual band integrals converge at every $D$. This proves (8).
+
+These measures can be added to the limiting law for the countably many $D$ and a sequence $\delta\downarrow0$, with intensities bounded by $\delta$ before conditioning, by lower semicontinuity. The choices can equivalently be made by further joint extraction after the fields in \S\S{}1--2 have converged. All subsequent restrictions to positive probability events will use estimates unconditional or divided by a fixed positive probability.
+
+\subsection*{Passage to a finite family of caps}
+
+Consider paths from distinct wall points to a regular noncompact $s$-contour. We use pairwise disjoint simple short \textbf{access paths} with no noncompact $s$-level before their endpoints, transverse to all zero crossings and meeting the final contour transversely from $\psi<s$. The open paths avoid the wall and remain below a fixed height. Locally each path has a thin smooth family of neighboring such paths with disjoint interiors, varying also the bottom point. At the bottom use a nonzero $V$ and an initially vertical path. Suppose two of the endpoints lie on the same component of the contour cut by $z<D$ in a finite window. Their connecting subarc, the access paths, and the wall interval form a simple cap. No monotonicity in either coordinate is required. Throughout (10) the closure of each cap, including its access paths, lies in $J\times[0,D)$ and meets $z=0$ only along its bottom edge. Distinct such contour arcs have no intersections with the access paths except at their own designated endpoints.
+
+For a family of caps with disjoint closures in an open horizontal window $J$ of finite length, the following bound holds on the limit sample,
+\begin{equation*}
+\sum_{\rm caps}\int_{I^\circ}\rho(V/B)\,dq
+\le C_* A\,\#\{\text{caps}\}+m_D(\overline J).
+\tag{10}
+\end{equation*}
+Here $I$ is the bottom interval and $C_*$ depends only on a uniform bound for the number of zero crossings of the short paths, including the initial zero. To prove it, first retain compact subsets of the open intervals. Perturb each short path in its family, ending on the corresponding approximating level curve. Regular compact arcs persist in a collar by $C^2$ convergence. Keep the perturbed caps disjoint and inside the window and keep the compact bottom subsets. The side flux of $\tau(uT/\eta-\eta\nabla T)$ on the level arc vanishes by support. On each access path the advective cost is bounded by $\eta^{-1}\int_{|\psi|\le 2b_0}|d\psi|\le C_* A$ by transverse monotone passages through zero and uniform convergence. The conductive cost tends to zero for a suitable choice from the thin family, since on compact sets $\eta\int|\nabla T|\to0$ along an almost sure subsequence. This last convergence follows by the gradient energy and a further subsequence, and integration over the neighboring paths uses a bounded change of variables in each fixed family. The divergence theorem and the definition of $m_D$ prove the bound before passage to the limit. Use compactly supported continuous lower tests on the bottom, vague convergence on the lower tests and the closed-window upper bound for the measures. Exhaustion proves (10). This argument requires no uniform thickness of path neighborhoods.
+
+
+\section{Selecting side curves}
+
+Work under the stationary law conditional only on finite limiting $V(0)$. The following constants may depend on this law. There is a fixed integer cell width $p$, a height $H$, and a measurable choice rule equivariant under grid translations giving marked cells of positive probability on the grid $[jp,(j+1)p]$. A mark meets the following requirements.
+
+\begin{itemize}
+\item There is one short access path in the middle part of the cell, of height below $H$, to the first noncompact $s$-contour, with the properties in \S{}3. The number of zero crossings and the local $C^2$ norm of $\psi$ in the cell up to $H+3$ are bounded by a fixed constant. Leave a margin of at least two units between the path and the sides of the cell.
+\item In each flank of the cell, strictly to either side of the entire short path, the $q$ mass is at least $a>0$. In the cell below height $H$ the integral of $|\Delta\psi|^2$ is at least $a$. At most a fixed number $J_*$ of connected regular level charts in the cell enlarged by one cover all its $s$-points up to height $H$. Each chart uses one connected arc in the enlargement.
+\end{itemize}
+
+To justify these requirements, work on the positive-probability event in \S{}2 with a noncompact accessible line and positive flux intensity. First take a polygonal path inside the open set away from its initial wall segment, erase loops and smooth its corners in disjoint small disks. A compact simple path in $\mathcal{G}$ can be made transverse to zero and to $s$, starting vertically at a point with $V\ne0$. For example make a small smooth displacement away from the initial segment and use regularity at the crossings. Before the first noncompact encounter, any compact contours crossed have been exited because they cannot contain the noncompact line. Thus the approach is from below the level. The intensity is positive on both half-lines by the ergodic theorem. Also some bounded box has positive integral of $|\Delta\psi|^2$. Indeed on the invariant event $\Delta\psi=0$ everywhere, the odd extension is harmonic. Its Hessian is harmonic on the plane and its expected squared norm at a fixed point on this event is $O(1/r)$ by the disk mean value inequality at radius $r$ and the finite vertical energy per width. Thus it vanishes, inconsistent with (5) at positive intensity. Finite level charts suffice by compactness and regularity. Enlarge a cell centered at the origin to capture these data, decreasing $a$ and increasing the bounds as necessary. A countable union gives some fixed choices of positive probability, and stationarity translates the cell. Families of possible paths may be enumerated using piecewise smooth approximations and transverse terminal crossings followed to an exact endpoint. This rule need only commute with grid shifts. The noncompactness test can depend on the whole sample. In particular the marks do not have to be independent.
+
+Take $D$ tending to infinity in multiples of $10p$ and use blocks of length $D$, with ten equal slots. For some fixed $c_0,b_1>0$, the event of at least $c_0D$ marks in each slot has probability at least $b_1$ for all sufficiently large $D$. This follows by the ergodic theorem for grid shifts, because the limiting nonnegative mark density has positive expectation. In a block call the following two quantities small if their sum is at most $\epsilon_D\to0$,
+\begin{equation*}
+D^{-2}\int_{\rm block} |V|^2\,dx,\qquad
+D^{-1}\int_{\rm block}\int_{D/4}^\infty |D^2\psi|^2\,dz\,dx.
+\tag{11}
+\end{equation*}
+Take $\epsilon_D$ sufficiently slowly decreasing. By (6) and integrability we may require (11) as well, retaining probability at least $b_1/2$. Such blocks are called good.
+
+Use the window $[0,nD]$ of $n$ consecutive blocks, $n\to\infty$ first at fixed $D$. Cut the noncompact regular contours by the open rectangle of this width and height $D$. Only arcs containing marked endpoints matter. Each such arc has ends on the top or vertical sides. There are finitely many boundary intersections by the regularity choices, with corners avoidable by the same choice of $s$. Each short path has its own cell and meets only the designated arc among all these arcs. If the number of marked endpoints on an arc exceeds one, take the cap between the leftmost and rightmost by bottom order. For distinct arcs the resulting bottom intervals are disjoint or nested. Interlacing would force an intersection by planar separation. Caps with disjoint bottom intervals have disjoint closures, because their other boundary pieces are disjoint and go into the open half-plane.
+
+For fixed large $K$ call a cap long if its closed interval contains at least $K\sqrt D$ marks, counted at the bottom points of the paths. Take inclusion-maximal long caps. For every mark strictly between the two endpoints its two flanks lie in the open interval, and the endpoint marks each have one such flank. For large $D$ the cutoff in (10) is one on these flanks. Hence the sum on the left in (10) is at least $a$ times the number of covered marks. Take $K$ larger than $2C_* C_\delta/a$ in (8),(10). Discard every mark covered by a maximal long cap. At most $2m_D(\overline J)/a$ marks are discarded. Of the remaining marks also discard every one on an arc leaving by a vertical side. This last count is at most $K\sqrt D$ times the number of level intersections on the two vertical sides. For fixed $D$ the expected fraction so lost tends to zero with $n$, by tightness of these finite counts and the deterministic bound on the mark density.
+
+Choose $\delta$ small enough, depending only on the fixed mark and block constants and the conditioning probability. A block loses eligibility if either slot 2 or slot 9 is left with fewer than $c_0 D/2$ marks. By the preceding count and (8), the expected number of eligible good blocks is at least $c_1 n$ for some $c_1>0$ for large $D$ and then large $n$. From each such block select one of the remaining marks uniformly in each of slots 2 and 9. No two selected marks can lie on the same arc. In fact between any two of the selection slots there is at least one whole slot of a good block, containing $c_0D>K\sqrt D$ original marks. For slots 2 and 9 of one block use slot 5 of that same block. For consecutive selected blocks use slot 10 of the earlier one. If the two endpoints lay on one rectangle arc, its cap between extreme marks would be long and both would have been discarded. Each arc has conditional probability at most $C/\sqrt D$ of being used, since at most $K\sqrt D$ candidate marks remain on it and the selection probability per candidate is at most $2/(c_0D)$. Constants here and below may depend on $\delta,K$ once fixed.
+
+Make exactly one pair per eligible good block $[b,b+D]$, using the two selections of that same block. No pair spans different blocks. Since $D$ is a multiple of $10p$, every slot consists of whole cells. The bottom interval $I_b$ from $x_2$ to $x_9$ satisfies
+\[
+ x_2\in b+[0.1D,0.2D],\qquad x_9\in b+[0.8D,0.9D].
+\]
+Every slot-5 cell of this block has base in $b+[0.4D,0.5D]$, at distance at least $0.2D$ from both endpoints for every possible draw.
+
+Each selected endpoint has two arms leading to the top of the rectangle. Join the short path to one of them. For the left mark choose the arm for which the interior on the right of the directed path from bottom to top is the sublevel side $\psi<s$. For the right mark choose the one with sublevel on the left. There is one choice of each because the two arms have opposite level orientations. The two resulting bottom-to-top crosscuts, the bottom interval and the top interval enclose the region $\Omega_b$, denoted by $\Omega$ when the block is understood. All chosen crosscuts are simultaneously disjoint. Their short paths lie in different cells and meet the family of noncompact level arcs only at their designated endpoints. The chosen arms lie on distinct rectangle arcs by the slot count, so cannot meet. A simple crosscut separates the rectangle into two components by the Jordan curve theorem. Every later crosscut in bottom order starts on the right and remains in that component until reaching the top. Thus top and bottom orders agree, and the regions between successive paired cuts have disjoint interiors. To spell out why excursions cause no exception, write $L_i,R_i$ for the components to the left and right of crosscut $i$, numbered by bottom order. For $i<j$, the interior of cut $j$ lies in $R_i$ by connectedness and disjointness, and cut $i$ lies in $L_j$. Consequently $R_j\subset R_i$ since this connected set misses cut $i$ and meets the right edge in its closure away from the corners. Likewise $L_i\subset L_j$. The region for a within-block pair of consecutive cuts is contained in $R_i\cap L_{i+1}$ and hence misses $R_k$ for $k\ge i+1$. The horizontal projections may overlap. The region contains the full bottom span between the selected points at the plate, but need not stay in the same block at positive height. We do not use a graph representation or bound the length of an arm.
+
+\section{Boundary integrals on long and folded streamlines}
+
+Here is the side estimate independently of the temperature and cap selection. Let $\psi$ be stationary under horizontal translations, $C^2$ up to the plate with zero trace, satisfying (1) and finite expected Hessian energy per unit width on the half-plane. For a fixed regular value $s$ let $\Gamma=\{\psi=s\}$. Write $\mathcal{I}$ for expectation per horizontal unit of integration over $\Gamma$ against arc length. Then
+\begin{equation*}
+\mathcal{I}\big({\mathbf{1}}_{1\le z\le D}|\nabla\psi|\,|\Delta\psi|\big)
+=o(\sqrt D).
+\tag{12}
+\end{equation*}
+The estimates are also valid using the stationary mean over horizontal windows with bounded enlargements. We give details since an estimate obtained by imposing a finite second moment on $V$ would lose the intended application.
+
+On $z\ge1/2$ put $F_s=(\psi-s)/z$. In $\psi/z=\int_0^1\psi_z(x,tz)\,dt$ the two derivatives involve averages of $\psi_{xz}$ and $t\psi_{zz}$, respectively. Hardy's inequality controls both, and the derivative of $s/z$ is square integrable on this range. The quantities $|\nabla F_s|^2+z^2|D^2 F_s|^2$ have integrable vertical expectation by Hardy and
+$D^2\psi=zD^2F_s+e_z\otimes\nabla F_s+\nabla F_s\otimes e_z$.
+Let $e_r$ be their expected integral over $r/2<z<4r$ for dyadic $r\ge1$. In particular $e_r\to0$. On $r\le z\le2r$,
+\begin{equation*}
+\mathcal{I}(|\nabla\psi|)\le C\sqrt{r e_r},\qquad
+\mathcal{I}(|\nabla\psi|^2)\le C r e_r .
+\tag{13}
+\end{equation*}
+To verify this, integrate by parts the derivative of a smooth approximation to $\operatorname{sgn}(F_s)$ against $\nabla F_s$, then against $|\nabla F_s|\nabla F_s$, with a positive cutoff equal to one on the indicated strip, supported on the enlarged strip and with derivative $O(1/r)$. Use smooth sign functions with derivative $2\epsilon^{-1}\rho_0(\cdot/\epsilon)$ for a nonnegative smooth unit-mass bump supported in $(-1,1)$. With compact cutoffs the zero set has a finite cover by regular coordinate charts on which $F_s$ is a coordinate. Localize by a partition of unity and integrate in this coordinate first. The complement is bounded away from zero. This avoids any limit across the sharp edges of a strip. The two coarea limits give twice the level integrals of $|\nabla F_s|$ and $|\nabla F_s|^2$. The right sides per width are bounded respectively by the integrals of
+$C(|D^2 F_s|+|\nabla F_s|/r)$ and
+$C|\nabla F_s|(|D^2 F_s|+|\nabla F_s|/r)$.
+This follows first with a broad smooth horizontal cutoff, whose derivative costs vanish per width by integrability. Use Fatou and regular charts for the level limit. Multiply by $O(r)$ and $O(r^2)$ since on $\Gamma$, $\nabla\psi=z\nabla F_s$. Indeed the two volume bounds before multiplication are $O(\sqrt{r}\sqrt{e_r}/r)$ and $O(e_r/r)$ by Cauchy--Schwarz on the enlarged strip. The two factors just stated give (13).
+
+For a unit square $Q$ let $b_Q^2$ denote the integral of $|D^2\psi|^2$ on a fixed larger square with reflected values if needed, and put $m_Q=\int_{\Gamma\cap Q}|\nabla\psi|$. A sign test as above on a two-unit enlargement $Q'$ gives
+$m_Q\le C(\sup_{Q'}|\nabla\psi|+ b_Q)$.
+Also
+\begin{equation*}
+m_Q^2\le C\left(m_Q+b_Q^2+
+\int_{\Gamma\cap Q}|\nabla\psi|^2\right).
+\tag{14}
+\end{equation*}
+Indeed if the supremum is at most $C_0(1+b_Q)$ the assertion follows by considering $m_Q\le1$ and $m_Q>1$ separately, or absorbing a multiple of $m_Q b_Q$. Otherwise (1) and a large $C_0$ imply that the gradient has a fixed component along one unit direction of size comparable to its supremum everywhere on $Q$. Every line in this direction intersects the convex square in an interval and the function is strictly monotone on it. Orthogonal projection onto the transverse axis is therefore injective on the level in the square, and its inverse has bounded slope by the component bound. The total projected length is at most $\sqrt2$, even for disconnected pieces. Cauchy--Schwarz gives (14). Smooth cutoffs up to the plate are allowed in the first test by reflection or including the boundary term bounded by the same supremum.
+
+The integral in (12) on the square is at most $C m_Q(1+b_Q)$. Sum over a dyadic strip, taking means. The sum per width of the expected $b_Q^2$ is bounded and tends to zero on high strips, by bounded overlap. By (13),(14) the sums of $m_Q$ and $m_Q^2$ in this sense are $o(\sqrt r)$ and $o(r)$, respectively. Apply Cauchy-Schwarz to the sum of $m_Q b_Q$. Summing the resulting dyadic bounds proves (12).
+
+\subsection*{Near the plate and outside the chosen bottom intervals}
+
+Define $K_j=1+b_{Q_j}$ on the bottom squares, with a fixed enlargement so that
+\begin{equation*}
+\sup_{Q_j}|\nabla\psi-V(j)e_z|+\sup_{Q_j}|\Delta\psi|\le C K_j .
+\end{equation*}
+If $|V(j)|$ is larger than a sufficiently large constant times $K_j$ and $\Gamma$ crosses $Q_j$ for $s>0$, then $V(j)>0$ and throughout the vertical unit column on this square $\psi_z>0$. On a selected arm with the sublevel side inside, a crossing must have the region immediately below it. Moving vertically down to zero encounters no other level crossing. A short access path could interfere only in a selected endpoint cell where the field is bounded by construction. Consequently such a square contributing to the selected side integral either meets an endpoint cell (allow a fixed margin in the choice of marks), or projects onto the bottom interval of an eligible good block, up to grid endpoints. More explicitly, away from the endpoint cells, a crossing projects into the interior of that interval by following the vertical line down inside the region.
+
+For squares with bounded ratio, the total side cost per square is at most $C K_j^2$. For the rest, before the random choice, we need only consider squares projecting into eligible good blocks, where it is bounded by $C K_j(K_j+|V(j)|)$ by the sign test. Over these blocks the sum of $|V(j)|^2$ is at most
+$C n\epsilon_D D^2+C\sum K_j^2$ using (11) and unit increments. Thus the total expected eligible cost below height one before selection, divided by $nD$, is $o(\sqrt D)$ by Cauchy-Schwarz. This gives an envelope fixed before sampling. Charge its restricted line integral to each rectangle arc, then use conditional expectation, since each arc enters the choice at most once. Multiplying by the selection probability bound and using (12) for the rest gives
+\begin{equation*}
+\frac1{nD}\,\mathbb{E}\sum_{\text{selected arms}}
+\int |\nabla\psi|\,|\Delta\psi|\,d\ell=o(1)
+\tag{15}
+\end{equation*}
+uniformly for large windows. The ratio restriction in this argument is imposed only on squares that can contribute for some permitted choice.
+
+One further geometric consequence controls the upper cutoff. At a point of a selected region whose horizontal coordinate is outside its bottom interval and outside the two short-path cells, follow the vertical segment down to its first exit. At almost every such horizontal position crossings are transverse, by one-dimensional Sard on the curves. At the exit height $z_0$ the value is $s>0$, with $\psi_z<0$ because the region lies above this crossing on the sublevel side. Therefore
+\begin{equation*}
+ |V(x)|\le\sqrt D\left(\int_0^D |\psi_{zz}(x,r)|^2\,dr\right)^{1/2}.
+\end{equation*}
+For $V\ge0$ compare to the derivative at the crossing. For $V<0$ compare to $\psi(x,z_0)/z_0>0$. In the selected blocks use (11) instead. More explicitly, put $W=nD$ and $P=\operatorname{proj}_x(\bigcup\Omega)$. After subtracting $Ve_z$ and $zV$ in (7), the remaining linear profiles cost at most
+\[
+\frac{C}{WD}\,\mathbb E\int_P |V|^2\,dx
+\]
+because the disjoint regions occupy vertical length at most $D$ in each column. The selected blocks contribute $O(\epsilon_D)$ by (11) and all other columns contribute $O(1)$ by the preceding bound and (1). This proves
+\begin{equation*}
+\frac{1}{nD}\mathbb{E}\sum_\Omega\int_{\Omega\cap\{z>D/4\}}
+    (D^{-2}|\nabla\psi|^2+D^{-4}|\psi|^2)\,dx\,dz=O(1).
+\tag{16}
+\end{equation*}
+Here $O(1)$ suffices since the mean curvature energy above $D/4$ tends to zero.
+
+
+\section{The energy in the selected regions}
+
+Take a smooth cutoff $\chi$ equal to one on $[0,1/4]$, supported below one, and with $\int_0^1\chi=0$. It has a bounded negative part. Write $\chi_D(z)=\chi(z/D)$. Its primitive $P_D$ from zero vanishes at both ends and is bounded by $Cz$. Per region take a smooth factor $0\le\gamma\le1$ that vanishes in a neighborhood of both short paths and equals one outside their two endpoint cells below $H+2$. It can be taken equal to one above $H+2$ everywhere, and with bounded first two derivatives by the fixed margins. For instance multiply two factors each killing the inner part of its endpoint cell up to height $H+1$ and equal to one off the enlarged inner rectangle. Put $B(x)=\gamma(x,0){\mathbf{1}}_{I}(x)$ where $I$ is the bottom interval of this region. It is smooth. For fixed large $M$ let $\zeta$ be smooth, supported below one and equal to one near zero. Use the test
+\begin{equation*}
+ h=\sum_\Omega\left\{\chi_D\gamma(\psi-s){\mathbf{1}}_{\Omega}
+                         +s B(x)\zeta(z/M)\right\}.
+\tag{17}
+\end{equation*}
+It vanishes at the plate. The second term is extended over the whole half-plane. The first is continuous across the arms since $\psi=s$ there. In the distributional Laplacian its extra measure has absolute value bounded by $C|\nabla\psi|$ times arc length. For $f=\chi_D\gamma(\psi-s)$ in the open half-plane the formula is
+\[
+\Delta(f{\bf1}_\Omega)={\bf1}_\Omega\Delta f-(\partial_\nu f)\,d\ell_{\rm arms},
+\]
+where $\nu$ is the outward normal. There are no corner atoms. Indeed apply Green's formula inside each piece, where the function has zero boundary value along the cut. There is no contribution of this kind along the short paths or at the top.
+
+We have $\int\Delta\psi\,\Delta h=-\sigma\int T h_x$, where the left integral includes the side measures. For justification extend $h$ oddly below the plate and use even smooth approximate identities on the full plane with odd reflection of $\psi,T$. The Laplacian of $h$ is locally a finite measure and has no plate mass by trace zero and matching reflected first derivatives. The left side passes to the limit by continuity of $\Delta\psi$ and the right by $L^1$ convergence of first derivatives. Both full-plane integrands are even, so division by two merely removes the reflected copy. In the interior, with $A=\chi_D\gamma$, the product rule gives
+\[
+\Delta\psi\,\Delta[A(\psi-s)]
+ = A|\Delta\psi|^2+\Delta\psi\,[2\nabla A\cdot\nabla\psi+(\psi-s)\Delta A].
+\]
+The last two terms and the interface measure are estimated separately below.
+
+On the force side the terms from $\partial_x\gamma$ and $B'$ cost at most $C n(1+M)$ by the bounded fields in endpoint cells, $|T|\le1$ and the fixed margins. The remaining terms are $\int_\Omega\chi_D\gamma wT$. The divergence law (5) gives
+\begin{equation*}
+\int_\Omega\chi_D\gamma wT=-\int_\Omega P_D\, T u\cdot\nabla\gamma.
+\end{equation*}
+Indeed $w=-\sigma\psi_x$ and $P_D(z)=\int_0^z\chi_D(r)\,dr$ vanishes near the top because $\int_0^D\chi_D=0$. Test $\operatorname{div}(Tu)=0$ directly against $P_D\gamma$ localized to $\Omega$. No derivative of $T$ is taken. Along an arm, a cutoff across an $\epsilon$-strip has advective derivative $O(1)$ by tangency, and its error tends to zero with the area for each fixed finite window. In fact, writing $d$ for signed distance on a regular chart, $|u\cdot\nabla d|\le C|d|$ gives
+\[
+\int_{0<d<\epsilon}|T P_D\gamma|\,|u\cdot\nabla d|\,C/\epsilon
+\le C_{\rm window}|\{0<d<\epsilon\}|\longrightarrow0 .
+\]
+The strip limit is taken for each realization on finitely many compact charts before expectation or any large-window limit. No uniform bound on chart constants is used. The endpoints are cut off by $\gamma$ or $P_D$. The same conclusion at the plate follows from $P_D=O(z)$. Thus no trace of $T$ is required. The right integral is bounded by a fixed constant per region. The short paths have zero weight by construction of $\gamma$.
+
+Normalize all estimates by $nD$ and take expectations. The side measures cost $o(1)$ by (15). For $D/4>H+2$, $\chi_D=1$ wherever $\gamma$ varies, so $\nabla\chi_D\cdot\nabla\gamma=0$. On the two endpoint cells below $H+2$ the mark bounds the full $C^2$ norm. Hence for each region
+\[
+\int_\Omega|\Delta\psi|\left(2|\nabla\gamma||\nabla\psi|+|\psi-s||\Delta\gamma|\right)
+\le C_s\,2p(H+2).
+\]
+There are at most $n$ regions, giving $O_s(1/D)$ per width. The pairing is linear in $h$, so different summands of (17) produce no mixed terms. We estimate the correction as a separate pairing, without squaring the full test. Terms involving $\chi_D',\chi_D''$ cost $o(1)$ by (16), Cauchy-Schwarz and the vanishing expected Hessian energy above $D/4$. In the correction term, since the bottom intervals are disjoint, the mean squared $L^2$ norm of its Laplacian divided by $nD$ is at most
+$C_s(M^{-3}+M/D)$, from the second vertical derivative on the intervals and the second horizontal derivative near endpoints. The energy bound and Cauchy-Schwarz control its pairing by $C_s(M^{-3/2}+\sqrt{M/D})$. In particular if $e(D)=\mathbb E\int_{D/4}^\infty |D^2\psi|^2\,dz$, the high commutators cost $O_s(\sqrt{e(D)})$ by (16), including a squared constant-term cost $O_s(D^{-3})$. The negative part of $\chi_D$ costs $O(e(D))$. The forcing costs $O((1+M)/D)$. Thus
+\begin{equation*}
+\frac1{nD}\mathbb{E}\sum_\Omega\int_{\Omega\cap\{z<D/4\}}
+        \gamma\,|\Delta\psi|^2\,dx\,dz
+  \le C_s M^{-3/2}+o(1),
+\tag{18}
+\end{equation*}
+where first $n$ is taken large at fixed $D$ and then $D\to\infty$ at fixed $M$.
+
+Finally condition on all data before the uniform draws. Consider each original marked cell in slot 5 of each eligible good block $[b,b+D]$, regardless of whether its own mark was discarded. Take its open rectangle below $H$. The midpoint of its base lies strictly inside $I_b$. A small disk about this point misses the other compact sides of the Jordan curve bounding $\Omega_b$ and both endpoints of $I_b$. Its lower half lies in the unbounded component, so its upper half lies inside $\Omega_b$ by Jordan separation. If no selected arm meets the rectangle, then the rectangle misses the interior boundary of $\Omega_b$. Indeed the short paths and their cutoff neighborhoods stay in their own endpoint cells, and the top is above $H$. Connectedness gives containment, and $\gamma=1$ throughout the rectangle.
+
+Each selected arm is a subarc of a selected rectangle arc. Any intersection point in this cell belongs to a covering chart with connected level piece inside the open window, since the enlarged cell is inside the window for large $D$. Thus the arm's rectangle arc must contain that piece. Ignoring compact contours leaves a fixed list of at most $J_*$ possible rectangle arcs for this cell. Loss implies selection of an arc on the list. Each such event has conditional probability at most $C/\sqrt D$ by the mark count in Section~4. A union bound for this single cell gives loss probability at most $C J_*/\sqrt D$, even with arbitrary horizontal excursions.
+
+Each surviving rectangle contributes at least $a$, since its boundary has area zero. Sum the survival indicators in conditional expectation. Neither independence nor simultaneous survival is required. There are at least $c_0D$ original marks in slot 5 per eligible block, with at least $c_1 n$ such blocks in expectation. The resulting lower bound per width is $a c_0 c_1(1-CJ_*/\sqrt D)$. Take $n\to\infty$ at fixed large $D$, then $D\to\infty$ at fixed $M$, then $M\to\infty$. This contradicts (18) and proves the steady theorem. The argument supplies no uniform rate.

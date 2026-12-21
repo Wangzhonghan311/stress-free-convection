@@ -1,0 +1,1085 @@
+\section{Problem and results}
+Take the layer of unit height with one or two periodic horizontal
+coordinates. We write $u=(u_h,w)$ and put $R=Ra$. The equations are
+\begin{equation}
+ -\Delta u+\nabla P=R T e_z,\qquad \nabla\cdot u=0,\qquad
+ \partial_t T+u\cdot\nabla T=\Delta T .
+ \label{eq:system}
+\end{equation}
+At the plates impose $w=\partial_z u_h=0$,
+$T|_{z=0}=1$ and $T|_{z=1}=0$. Fix the spatial mean of $u_h$
+to be zero. A bar denotes normalized horizontal averaging. Put
+\[
+ N=Nu=1+\limsup_{t\to\infty}\frac1t\int_0^t\int_0^1\ov{wT}\,dz\,dt' .
+\]
+Here the integrand is evaluated at time $t'$. Use data with
+$T_0-(1-z)\in L^2$. We use the mild solution continuous in $L^2$ for the temperature perturbation. Our benchmark is the infinite-Prandtl case of
+\DJLW, equations (4) and (8). We will obtain the preliminary
+bounds used below directly. The coefficient in the following theorem is
+uniform also when periods and data vary with $R$.
+
+\begin{theorem}\label{thm:global}
+For both horizontal dimensions,
+\begin{equation}
+ \limsup_{R\to\infty}\frac{N}{R^{2/5}}
+ \ \le\
+ \left(\sqrt{\frac{17}{320}\cdot\frac{191}{256}}\,
+                \frac{r_*^2}{\sqrt{12}}\right)^{3/5}<0.1498786 .
+ \label{eq:main}
+\end{equation}
+The constant from the one-dimensional heat equation is
+\[
+ r_*=\frac{2}{\sqrt{\pi}}\sum_{j\ge0}
+ \big(2\sqrt{2j+1}-\sqrt{2j}-\sqrt{2j+2}\big).
+\]
+\end{theorem}
+\noindent
+The coefficient concerns the upper limit. It is not asserted for each
+finite $R$.
+
+\subsection{Two estimates that yield the theorem}
+We use a stationary law of time translates at fixed $R$, with
+expectation $\mathbb E_0$, realizing the chosen upper limit in $N$.
+We also average over a uniformly chosen point on a plate and give
+the two plates equal probabilities. Denote this augmented expectation
+by $\EE$. Use distance $z$ from the selected plate and velocity $w$
+pointing into the fluid when treating either plate locally.
+Define the root mean square strain $F$ and its square root $s$ by
+\[
+ F^2=\EE |w_z(0)|^2,\qquad s=\sqrt F .
+\]
+We need estimates only in the regime $N\ge R^{3/8}$.
+
+\begin{theorem}[Thermal estimate]\label{thm:thermal}
+Along any such sequence with $R\to\infty$,
+\begin{equation}
+ \frac N{\sqrt F}\le q_*+o(1),\qquad
+        q_*=\frac{r_*}{12^{1/4}} < 0.46089 .
+ \label{eq:qstar}
+\end{equation}
+The more detailed bound \eqref{eq:area} below retains the effect of
+time ordering along the plates.
+\end{theorem}
+
+\begin{theorem}[Mechanical estimate]\label{thm:stokes}
+Along the same sequences,
+\begin{equation}
+ \frac{F^2}{R^{4/3}N^{2/3}}\le
+             \frac{17}{320}\,\frac{191}{256}+o(1).
+ \label{eq:st}
+\end{equation}
+\end{theorem}
+
+\noindent
+Substitution gives Theorem~\ref{thm:global}. Sequences with
+$N<R^{3/8}$ give a vanishing ratio in \eqref{eq:main}.
+The thermal estimate uses the full temperature dynamics.
+The mechanical estimate uses Stokes, the temperature range and
+the mean flux law. All numerical certificate details for the latter
+are in Section~\ref{sec:cert} and the companion \texttt{verify.py}.
+The script checks polynomial signs using integer arithmetic. The
+heat equation and the limiting arguments are proved here analytically.
+
+\paragraph{Context.}
+The reduction to heat flow along a boundary is related to the
+boundary layers of steady rolls, for example the asymptotic and
+numerical work discussed by
+\href{https://arxiv.org/abs/2007.02530}{Wen et al.}
+We need no roll geometry or steadiness. We use the one-dimensional
+heat flow to construct a test function. The actual temperature need
+not have the form of the test. Throughout, $C$ denotes a positive
+constant whose value can change. Dependence on a parameter is
+indicated by a subscript.
+
+
+\section{Averages, regularity and scaling}\label{sec:data}
+We record the facts used to pass to stationary averages.
+At fixed $R$ and periods, test the temperature equation by
+$(T-1)_+$ and $-(-T)_+$, or smooth approximations. Both have
+zero trace and advection integrates to zero, so both positive
+parts decay in $L^2$ by the vertical Poincar\'e inequality.
+This gives a late $L^2$ bound on $T$. Extend
+$\theta=T-(1-z)$ oddly with vertical period two. The horizontal and
+vertical velocities are respectively even and odd, and
+\[
+ \theta_t-\Delta\theta=w-\nabla\cdot(u\theta).
+\]
+The extension satisfies this equation by testing against the odd
+parts of smooth tests. With $k$ the horizontal wave vector and $q$
+the signed vertical frequency, the velocity multiplier on $\theta$ is
+\[
+ \frac{R}{(|k|^2+q^2)^2}(-kq,|k|^2).
+\]
+Only $|q|\ge\pi$ occurs. Thus velocity gains two derivatives. At fixed parameters this takes $L^2$ to $H^2\subset L^\infty$, so $\theta\mapsto u\theta$ is locally Lipschitz on $L^2$. In the mild equation the divergence heat operator has $L^2$ norm $O(t^{-1/2})$. Contraction on a short time interval gives local existence and uniqueness. The iteration below on shorter intervals gives positive-time smoothing. Apply the preceding truncation tests from positive time and use continuity at zero. The resulting $L^2$ bound gives global continuation.
+If $\theta$ is bounded in $H^a$, $a\ge0$, then $u\theta$ is
+bounded in $H^a$ by Sobolev multiplication in dimension at most three.
+Using the heat semigroup over a unit interval gains a half derivative,
+with integrable singularity $t^{-3/4}$ for the divergence term.
+Iteration and the equation give bounds also for all time derivatives
+at late times. These compactness bounds may depend on $R$ and the
+periods. Uniform spatial continuity at fixed parameters, together
+with the $L^2$ decay, now gives $-\eps\le T\le1+\eps$ at sufficiently
+late times for each $\eps>0$.
+
+For this extraction only, keep $R$ and the periods fixed and sample a time uniformly from the retained interval. No bound on the compactness constants is used in the estimates as $R\to\infty$.
+Take time intervals realizing the upper limit, discarding initial
+portions of vanishing relative size so that their left endpoints tend
+to infinity. On every fixed compact interval the laws of the time
+translates are precompact in smooth norms by the preceding bounds.
+A subsequence on enlarging intervals gives a law on entire smooth
+solutions, invariant under time translation by the negligible
+endpoint fractions. It has $0\le T\le1$ and realizes the desired
+mean flux. This also justifies all differentiations and integrations
+in stationary averages below. The dependence of a test on both past
+and future is allowed under this law.
+
+\paragraph{Exact identities.}
+Use the original bottom coordinate for these formulas. Testing
+Stokes by $u$, testing the heat equation by $T$, and taking the
+horizontal and stationary mean of the latter equation give
+\begin{align}
+ \EE_0\int_0^1\ov{|\nabla u|^2}\,dz&=R(N-1),&
+ \EE_0\int_0^1\ov{|\nabla T|^2}\,dz&=N,\nonumber\\
+ \EE_0\ov{wT}(z)-\partial_z\EE_0\ov T(z)&=N
+                  &&(0\le z\le1).
+ \label{eq:bud}
+\end{align}
+Indeed the left side of the last identity is constant and has the
+specified integral. This fixes both mean plate fluxes, including the
+boundary term in the temperature test.
+
+
+\paragraph{Uniform bounds near a plate.}
+In distance coordinates use $c=1-T$ at the lower plate and $c=T$
+at the upper one. Thus $c(0)=0$ and $\EE c_z(0)=N$.
+With $\ell_R=1+\log R$ we use
+\begin{align}
+ \|\nabla u\|_\infty&\le C R,&
+ \|\nabla^2 u\|_\infty&\le C R\ell_R,\nonumber\\
+ |u_h(z)-u_h(0)|+|w(z)-z w_z(0)|&\le C R\ell_R z^2 .
+ \label{eq:taylor}
+\end{align}
+Here and below take $R$ sufficiently large. To see uniformity in the
+periods, on each dyadic frequency annulus of radius $D\ge1$
+the differentiated multiplier of order $j$ has kernel of $L^1$
+norm at most $C R D^{j-2}$. This follows by dilation from the
+smooth symbol on one annulus and periodization. In particular
+$\|u\|_\infty+\|\nabla u\|_\infty\le C R$. The heat semigroup
+on the extended torus gives $\|\nabla\theta\|_\infty\le C R$.
+Indeed on $0<t\le h$ from any starting time the supremum $M_h$
+of $\sqrt t\,\|\nabla\theta(t)\|_\infty$ satisfies
+\[
+ M_h\le C+C R h+C R\sqrt h\, M_h
+\]
+by the gradient kernel estimate and the source
+$w-u\cdot\nabla\theta$. Use $h=c_0 R^{-2}$ for small $c_0$.
+Summing the order two multipliers up to $D=R$ costs $C R\ell_R$.
+On larger annuli put one derivative on $\theta$, at cost
+$C R^2/D$ per annulus. Taylor's theorem and the boundary conditions
+complete \eqref{eq:taylor}.
+
+Integrating the mean flux up to $z=2/N$, using $\ov w=0$ and
+$|c-1/2|\le1/2$, gives
+\[
+ N\le N/2+C F/N+C R\ell_R/N^2.
+\]
+Thus $s\ge c_1 N$ in our regime. Use new time $t'=s^2t$,
+distance $y=sz$, and keep the horizontal variables fixed. Write
+\[
+ n=N/s,\quad C_T=c,\quad
+ V=u_h(0)/s^2,\qquad p=w_z(0)/s^2=-\nabla_h\cdot V .
+\]
+Suppress the prime on the new time. By the gradient structure of
+$V$ in the horizontal variables and \eqref{eq:bud},
+\begin{equation}
+ \EE |\nabla_h V|^2=\EE p^2=1,\qquad \EE C_{T,y}(0)=n,\qquad
+ \EE\int_0^{s/2}\big(C_{T,y}^2+s^{-2}|\nabla_h C_T|^2\big)\,dy=n/2 .
+ \label{eq:scaled}
+\end{equation}
+Use the Frobenius norm of matrices. The average over the two plates
+in the last formula counts each point of the layer once with weight
+$1/2$. We have $n\le C$ and $R\ell_R/s^3=o(1)$.
+
+
+
+\section{Two heat profiles on a half-line}\label{sec:cell}
+For $y>0$ let $H(a,y)=\operatorname{erf}(y/(2\sqrt a))$ when
+$a>0$ and $H(0,y)=1$. Define $U$ for $a\ge0$ and $Z$ for $0\le a\le1$ by
+\begin{equation}
+ U(a,y)=\sum_{j=0}^{\infty}(-1)^j H(a+j,y),\qquad
+ Z(a,y)=U(a,y)+U(1-a,y)-1\quad (0\le a\le1).
+ \label{eq:profiles}
+\end{equation}
+The alternating sum converges and $0\le U\le1$. Since
+$U(a,y)+U(a+1,y)=H(a,y)$, we have
+$Z(0,y)=Z(1,y)=0$. For $0<a<1$ the two profiles $U(a,y)$
+and $U(1-a,y)$ satisfy the forward and backward heat equations,
+respectively, with zero data at $y=0$. Consequently
+\begin{equation}
+ Z(a,0)=-1,\qquad Z_a+Z_{yy}=2 U_{yy}.
+ \label{eq:zad}
+\end{equation}
+
+\begin{lemma}\label{lem:profile}
+The relevant boundary flux and energy are
+\begin{equation}
+ \int_0^1 U_y(a,0)\,da=r_*,\qquad
+ \int_0^1\int_0^\infty U_y(a,y)^2\,dy\,da=r_*/2 .
+ \label{eq:cellenergy}
+\end{equation}
+For every fixed positive integer $D$, uniformly in $0<a<1$,
+\[
+ |Z|+|yZ_y|+a(1-a)|Z_a|\le C_D(1+y)^{-D}.
+\]
+Both $U-1/2$ and its first two $y$ derivatives decay to zero faster
+than any fixed inverse power for $y\ge1$, uniformly in $0<a<1$.
+\end{lemma}
+\begin{proof}
+On bounded ranges of $y$, the tail starting with $j=1$ and its
+derivatives converge locally uniformly, including $a=0,1$.
+For instance, pair consecutive terms and use the $a$ derivative
+of the heat profile to get $O((1+j)^{-3/2})$ on these ranges.
+The term with $j=0$ has exactly the indicated corner bounds by
+the Gaussian derivative formula. Termwise integration of
+$U_y(a,0)$, pairing consecutive terms, gives the sum in
+the definition of $r_*$. Its terms decay as $O((1+j)^{-3/2})$.
+
+
+For the uniform decay, let $\delta H(a)=H(a+1)-H(a)$.
+The identity $2U+\delta U=H$ gives
+\[
+ U=\frac12\sum_{i=0}^{m-1}(-\delta/2)^i H
+                +(-\delta/2)^m U .
+\]
+For $a\in[0,1]$ and $y\ge1$ the finite sum differs from $1/2$
+by an exponentially small term in $y^2$ at fixed $m$. The same
+estimate holds after up to two $y$ derivatives of this difference.
+For $m\ge2$, $0\le j\le2$, write the $m$th differences of the
+terms of $U$ as integrals of $m$th derivatives over unit cubes.
+The absolute sum after $j$ derivatives in $y$ is bounded by
+\[
+ C_m\int_0^\infty|\partial_y^j\partial_t^m H(t,y)|\,dt
+                  \le C_m' y^{2-2m-j}.
+\]
+In the first inequality one can integrate in one cube variable
+and sum its translates before the remaining integrations.
+The second follows by $t=y^2 v$, since the differentiated
+Gaussian profile is integrable at both ends after this change.
+The heat equation also treats the time derivative. This proves
+the asserted decay by taking $m$ large.
+
+Finally integrate $U_a=U_{yy}$, first alone and then multiplied
+by $U$. Write $g(y)=U(0,y)$, so $U(1,y)=1-g(y)$. We obtain
+\[
+ r_*=\int_0^\infty (2g-1)\,dy,\qquad
+ \int_0^1\int_0^\infty U_y^2\,dy\,da
+       =\frac12\int_0^\infty (g^2-(1-g)^2)\,dy.
+\]
+One can first avoid the time endpoints and truncate at a finite
+height, then use boundedness on compact ranges and the decay just
+proved. This gives \eqref{eq:cellenergy}.
+\end{proof}
+
+\paragraph{The choice of the endpoint data.}
+For a solution $C$ of the one-dimensional forward heat equation
+with zero value at $y=0$, integration against $Z$ on this time
+interval gives $\int C_y(a,0)\,da=2\iint C_y U_y$ when the upper
+boundary terms vanish. No temperature at the initial or final time
+enters the formula, because the test itself has zero endpoint values.
+It therefore applies on individual time segments. In the actual layer
+we will integrate in all the variables and bound the terms from the
+difference between the true evolution and this one-dimensional
+motion.
+
+
+
+\section{Time segments on the plates}\label{sec:paths}
+All time variables here use the units in \eqref{eq:scaled}. Set
+\[
+ b=(1+|\nabla_h V|^2)^{1/2},\qquad
+ 1\le b,\qquad \EE b\le\sqrt2 .
+\]
+Fix a number $M\ge1$. On a wall trajectory $X'(v)=V(X(v),v)$
+write
+\[
+ J(v;t)=\exp\left(-\int_t^v p(X(q),q)\,dq\right).
+\]
+This is the horizontal Jacobian of the trajectory map from time $t$
+to time $v$. The integral of $b$ will determine the endpoints.
+This keeps both the derivative of the trajectory map and its inverse
+bounded on a segment, for each fixed $M$.
+
+\paragraph{Segments from a starting point.}
+From the point sampled by $\EE$ at time zero use $X(0)=x$ and
+stop at time $T_M$ when $\int_0^{T_M} b(X(v),v)\,dv=M$. The clock is continuous with derivative at least one. Thus $0<T_M\le M$ uniquely, and its inverse is continuous. Since $|p|\le Cb$, both $J$ and $1/J$ on each such segment are bounded by $e^{CM}$, which permits dominated convergence in the end phase at fixed $M$.
+Set
+\begin{equation}
+     L_0=\int_0^{T_M} J(v;0)^2\,dv,\qquad
+     \CC_M=M^{-1}\EE[b(x,0)\sqrt{L_0}] .
+ \label{eq:cost}
+\end{equation}
+The coefficient $\CC_M$ retains the order of expansion and contraction.
+The central comparison will be
+\begin{equation}
+          n\le r_*\CC_M+o_M(1)
+       \qquad (R\to\infty,\ M\text{ fixed}).
+ \label{eq:area}
+\end{equation}
+
+\paragraph{Segments through a sampled point.}
+Introduce an independent uniform phase $\alpha\in[0,M]$ and
+write $\EE_\alpha$ for expectation including this phase.
+At $(t,x,\alpha)$ set $X(t)=x$ and choose $t_-,t_+$ by
+\[
+ \int_{t_-}^t b(X(v),v)\,dv=\alpha,\qquad
+ \int_t^{t_+} b(X(v),v)\,dv=M-\alpha .
+\]
+Define
+\[
+ L_-=\int_{t_-}^t J(v;t)^2\,dv,\qquad
+ L_+=\int_t^{t_+} J(v;t)^2\,dv,\qquad
+ L=L_-+L_+,\qquad a=L_-/L.
+\]
+Put $\DD_0=\partial_t+V\cdot\nabla_h+b\partial_\alpha$.
+The endpoints are constant along this operator in the phase interior.
+Differentiating the reference time in the Jacobian gives
+\begin{equation}
+ \DD_0 L=2pL,\qquad \DD_0 a=1/L,\qquad
+     (\DD_0+p y\partial_y)(y/\sqrt L)=0 .
+ \label{eq:segment}
+\end{equation}
+
+
+\begin{lemma}[Counting a segment]\label{lem:count}
+For a stationary integrable observable $\Phi$ of the sampled
+space-time point and phase, or any nonnegative such observable,
+\begin{equation}
+ \EE_\alpha\Phi
+ =\frac1M\EE\left[b(x,0)\int_0^{T_M}
+       \Phi(X(v),v,\alpha(v)) J(v;0)\,dv\right],
+ \qquad \alpha(v)=\int_0^v b(X(q),q)\,dq .
+ \label{eq:count}
+\end{equation}
+This includes observables depending on both endpoints.
+Consequently, for integrable $D$ on $[0,1]$,
+\begin{equation}
+       \EE_\alpha\big[L^{-1/2}D(a)\big]
+          =\CC_M\int_0^1 D(t)\,dt .
+ \label{eq:convert}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the right side of \eqref{eq:count} integrate over $0\le v\le M$
+with the condition $\alpha(v)\le M$. For fixed $v$ change horizontal
+variables to $X(v)$, absorbing $J(v;0)$, and shift the time origin
+to the endpoint of this part of the path by stationarity. The
+factor $b(x,0)$ becomes the value of $b$ a time $v$ backwards
+from the new point. This is the derivative with respect to $v$ of
+the accumulated phase from that past point to the new point.
+Changing from $v$ to the phase proves the identity.
+For \eqref{eq:convert}, on the segment starting at zero we have
+$L=L_0/J(v;0)^2$ at the sampled point and $da=J(v;0)^2\,dv/L_0$.
+Substitute and integrate in $a$.
+\end{proof}
+
+We will also need the identity
+\begin{equation}
+       \EE[b(x,0)J(T_M;0)]=\EE b .
+ \label{eq:end}
+\end{equation}
+To see it, repeat the change of variables in \eqref{eq:count}
+with $\Phi=b(X(v),v)D(\alpha(v))$. Changing to $\alpha$ on
+each path gives \eqref{eq:end} at almost every end phase between
+zero and $M$. Continuity and boundedness at fixed $R,M$ extend it
+to $M$. Here $T_M$ is a variable time, so ordinary fixed-time
+change of variables at $T_M$ alone would not justify the formula.
+
+
+\subsection{Bounding the area functional}
+For a positive differentiable function $j$ decaying to zero at both
+ends of the real line and with the displayed integrals finite, let
+\[
+ H=\int_{\RR} j,\qquad K=\int_{\RR}(j')^2/j,\qquad
+ g(v)=H^{-1}\int_{-\infty}^v j .
+\]
+By integration by parts and Cauchy--Schwarz,
+\[
+ \int j^2=-H\int j'(g-1/2)
+ \le H K^{1/2}\left(\int j(g-1/2)^2\right)^{1/2}
+ = (K H^3/12)^{1/2}.
+\]
+This works also for continuous piecewise smooth functions with
+the indicated bounds. The constant is attained by a positive
+multiple of a squared hyperbolic secant, with arbitrary translation
+and positive dilation of its argument.
+
+Take $j=J(\cdot;0)$ on $[0,T_M]$ and extend it by exponentials
+of decay rate one from its two endpoints. In $H$ and $K$ the
+extensions cost $1+J(T_M;0)$ each. On the original segment,
+$(j')^2/j=p^2 j$. Equations \eqref{eq:count}, \eqref{eq:end}
+and \eqref{eq:scaled} now give
+\[
+ M^{-1}\EE[b(x,0) H]=M^{-1}\EE[b(x,0) K]=1+2\EE b/M .
+\]
+Since $\sqrt{L_0}\le 12^{-1/4}K^{1/4}H^{3/4}$, H\"older's
+inequality yields the uniform bound
+\begin{equation}
+           \CC_M\le 12^{-1/4}(1+2\sqrt2/M).
+ \label{eq:areaGN}
+\end{equation}
+
+\subsection{Horizontal derivatives of the test parameters}
+The time length of each segment is at most $M$ and
+$\int_{t_-}^{t_+}|\nabla_h V|\,dv\le M$. Since
+$|p|\le\sqrt2|\nabla_h V|$, the Jacobians and their inverses are
+bounded by $C_M$, and $L\le C_M$. The same exponential estimate
+holds for $\|D_x X\|$ by the variational equation.
+Here and in integrals along a path the functions are evaluated on
+that path.
+
+
+Put $B_R=R\ell_R/s^2$. By \eqref{eq:taylor},
+\[
+ \|\nabla_h b\|_\infty+\|\nabla_h p\|_\infty\le C B_R .
+\]
+For either endpoint the two formulas determining the phase yield
+\[
+ |\nabla_h t_\pm|\le C_M B_R |t_\pm-t|
+\]
+by using $b\ge1$ there. In the interior of the segment,
+with $v$ fixed for the differentiation,
+$|\nabla_h\log J(v;t)|\le C_M B_R$.
+Differentiate the two integrals $L_-,L_+$, using their comparability
+to the corresponding time lengths. For $0<\alpha<M$ this gives
+\begin{equation}
+ |\nabla_h\log L_\pm|+|\nabla_h\log L|\le C_M B_R,\qquad
+ |\nabla_h a|\le C_M B_R a(1-a) .
+ \label{eq:grad}
+\end{equation}
+The factor $a(1-a)$ follows by differentiating the ratio $L_-/L$.
+These relative bounds avoid a loss on very short segments or
+near either end of a segment.
+
+\section{Testing the true temperature equation}\label{sec:comparison}
+In the scaled coordinates of \eqref{eq:scaled} write
+\[
+ \DD=\DD_0+p y\partial_y,\qquad
+ \DD C_T-C_{T,yy}=s^{-2}\Delta_h C_T+G .
+\]
+The function $C_T$ is independent of the phase. By \eqref{eq:taylor},
+for $0<y<s/2$ the drift discrepancy satisfies
+\begin{equation}
+ |G|\le C\frac{R\ell_R}{s^3} y^2
+                   \left(s^{-1}|\nabla_h C_T|+|C_{T,y}|\right).
+ \label{eq:error}
+\end{equation}
+Use the profiles of Section~\ref{sec:cell} with
+\[
+        U_0=U(a,y/\sqrt L),\quad U_1=U(1-a,y/\sqrt L),\quad
+        Z_0=U_0+U_1-1 .
+\]
+Then $\DD Z_0+\partial_y^2 Z_0=2\partial_y^2 U_0$
+by \eqref{eq:segment}. The decay and \eqref{eq:grad} give, for
+any fixed $D\ge1$,
+\begin{equation}
+      |Z_0|+ B_R^{-1}|\nabla_h Z_0|\le C_{M,D}(1+y)^{-D}.
+ \label{eq:zdecay}
+\end{equation}
+We have used $L\le C_M$. The $y$ derivatives of orders one and
+two also decay uniformly for $y\ge1$ by increasing the power in
+Lemma~\ref{lem:profile} to absorb factors of $1/\sqrt L$.
+
+
+
+Take a smooth cutoff $\chi(y)$ equal to one up to $s/4$ and
+vanishing beyond $s/3$, with $0\le\chi\le1$ and derivatives
+of order $j$ bounded by $C_j s^{-j}$. Test the last temperature
+equation with $\chi Z_0$ and take $\EE_\alpha$, integrating also
+in $y$. The vector field in $\DD$ is divergence free in the
+extended variables, since $\nabla_h\cdot V=-p$ and $b$ is independent
+of $\alpha$. The phase boundary term vanishes because $Z$ is zero
+at its time endpoints at positive heights. The plate diffusion term
+is $-n$, since $Z_0|_{y=0}=-1$ in the phase interior and
+$C_T|_{y=0}=0$. By integration by parts we obtain
+\begin{equation}
+ n=2\EE_\alpha\int_0^{s/2}\chi\,C_{T,y}\,\partial_y U_0\,dy
+                         +O_M(R\ell_R/s^3+s^{-2}).
+ \label{eq:cross}
+\end{equation}
+Here are details of the errors. The contribution from
+$\chi Z_0 G$ is at most $C_M (R\ell_R/s^3)\sqrt n$ by
+\eqref{eq:scaled}, \eqref{eq:error} and \eqref{eq:zdecay}.
+After one horizontal integration by parts the term with
+$\Delta_h C_T$ costs at most $C_M B_R\sqrt n/s$.
+When $\DD$ hits $\chi$ the error contains $p y\chi' Z_0$;
+use $\EE|p|\le1$ and the decay. All the other terms with a
+cutoff derivative contain $Z_0$ or the $y$ derivative of a
+profile on the same outer interval and are $O_M(s^{-2})$.
+In particular the second vertical derivative of $U_0$ from
+$\DD Z_0+\partial_y^2 Z_0$ was integrated by parts once to
+obtain the displayed product.
+
+For a direct treatment of the phase endpoints one may first
+integrate on $\delta<\alpha<M-\delta$. The phase boundary terms
+tend to zero by bounded convergence at fixed $R,M$ on
+$0<y<s/2$. At fixed $R$ the coefficients of \eqref{eq:system}
+and their derivatives are bounded on the stationary law. The
+product left in \eqref{eq:cross} is integrable by the next
+identity, so passing to the limit in the integrated equation
+does not require uniform second derivative bounds at the two
+corners.
+
+In fact \eqref{eq:convert} and \eqref{eq:cellenergy} give
+\[
+ \EE_\alpha\int_0^\infty|\partial_y U_0|^2\,dy
+    =\CC_M\int_0^1\int_0^\infty U_y(a,v)^2\,dv\,da
+    =r_*\CC_M/2 .
+\]
+Use $2AB\le A^2+B^2$ and \eqref{eq:scaled} in \eqref{eq:cross}.
+We obtain $n\le n/2+r_*\CC_M/2+o_M(1)$, proving
+\eqref{eq:area}. Now apply \eqref{eq:areaGN}, take the upper limit
+in $R$ and then let $M\to\infty$. This proves Theorem~\ref{thm:thermal}.
+
+
+\subsection{What a loss in this bound measures}
+Define
+\[
+ \mathcal E_M=\EE_\alpha\int_0^\infty
+   \left|\mathbf1_{(0,s/2)} C_{T,y}-\partial_y U_0\right|^2dy
+       +\EE\int_0^{s/2}s^{-2}|\nabla_h C_T|^2\,dy .
+\]
+The first term uses zero extension of the derivative alone.
+Expanding the square and removing $\chi$ from the product in
+\eqref{eq:cross} by decay gives
+\begin{equation}
+          n+2\mathcal E_M
+            =r_*\CC_M+O_M(R\ell_R/s^3+s^{-2}).
+ \label{eq:deficit}
+\end{equation}
+In particular large strain alone is not enough to give a large
+heat flux. For a ratio approaching $q_*$, the left discrepancy
+must go to zero in the successive limits of large $R$ and then
+large $M$, and the area inequality must approach equality too.
+The estimate also works with time intervals on a stationary law
+where trajectories expand and contract repeatedly within one
+segment.
+
+\paragraph{A separate inequality for the two plates.}
+One can keep the area contributions of the two plates separate.
+Let $\CC_{i,M}$ use one plate alone in \eqref{eq:cost}, with
+the common $s$ still used in the scaling, $i=0,1$.
+Denote the corresponding scaled thermal dissipation in its half
+of the layer by $d_i$, so $d_0+d_1=n$.
+Cauchy--Schwarz in \eqref{eq:cross} for each plate gives
+\[
+            n\le \sqrt{2 r_*\CC_{i,M} d_i}+o_M(1).
+\]
+To state the result without assuming lower bounds for the two
+$\CC_{i,M}$, replace the left side by $(n-\eps_R)_+$ where
+$\eps_R=o_M(1)$ is a common upper bound for the errors.
+After squaring, dividing and adding the estimates, we get
+\[
+       n\le r_*\frac{2\CC_{0,M}\CC_{1,M}}{\CC_{0,M}+\CC_{1,M}}
+                                      + 2\eps_R .
+\]
+For $n\le\eps_R$ this is immediate. Otherwise it follows from
+$(n-\eps_R)^2/n\ge n-2\eps_R$. Thus a small area contribution
+at one plate can already be decisive.
+
+
+
+\section{An exact profile for the limiting wall equation}\label{sec:lobe}
+We explain how far the thermal calculation can go on its own.
+Consider one horizontal coordinate of period two, $0<y<\infty$,
+and the stationary equation with no horizontal diffusion,
+\[
+             V C_x+y p C_y=C_{yy},\qquad p=-V',\qquad C(x,0)=0 .
+\]
+There is a prescribed velocity giving all of
+\[
+ 0\le C\le1,\qquad
+ \ov{p^2}=1,\qquad
+ \ov{C_y-y p C}=q_*,\qquad
+        \int_0^\infty \ov{C_y^2}\,dy=q_*/2 .
+\]
+Thus the numerical factor in \eqref{eq:qstar} cannot be reduced by
+requiring just these limiting dynamics and budgets with a freely
+chosen wall velocity.
+
+On $0<x<1$ put
+\[
+ V=\sqrt3\,x(1-x),\quad I=\int_0^1 V\,dx=1/\sqrt{12},\quad
+ a(x)=I^{-1}\int_0^x V,\qquad
+ C(x,y)=U\left(a(x),\frac{V(x)y}{\sqrt I}\right).
+\]
+Reflect $V$ oddly and $C$ evenly across zero and extend periodically.
+The derivative $p$ has mean square one, and
+$(V\partial_x+yp\partial_y)(V y)=0$.
+The equation follows since $V a'=V^2/I$. The joining lines have
+zero normal advective velocity. The functions are bounded and the
+identity holds in the weak sense across the lines, by integration
+over a truncated interval in $x$ and passage to the limit.
+For example $C_y$ is locally bounded there by the derivative formula
+for $H$ and boundedness of $V/\sqrt a$ on the unit interval.
+Horizontal averaging gives a constant flux.
+By changing variables to $a$ and $V y/\sqrt I$ we get
+\[
+ \ov{C_y(0)}=\sqrt I\int_0^1 U_y(a,0)\,da=q_*,\qquad
+ \int_0^\infty\ov{C_y^2}\,dy
+       =\sqrt I\int_0^1\int_0^\infty U_y^2\,dy\,da=q_*/2 .
+\]
+The factor $\sqrt I$ in the last equality uses the same change of
+variables at fixed $x$ followed by $da=V\,dx/I$.
+
+The pair of profiles also respects the loss of thermal variance
+at every temperature level. For any $C^2$ function $h$ on $[0,1]$,
+\[
+ \int_0^\infty \ov{(h''(C)+h''(1-C)) C_y^2}\,dy
+                     =q_*(h'(1)-h'(0)).
+\]
+Indeed use $h(U)+h(1-U)$ in the heat equation. Its endpoint
+difference vanishes since $U(0,y)+U(1,y)=1$. The wall derivative
+and the factor $\sqrt I$ give the right side. This example has
+no Stokes coupling and is not a solution of \eqref{eq:system}.
+
+
+
+\section{Stokes response and the mean flux}\label{sec:mechanical}
+We now prove Theorem~\ref{thm:stokes}. Use the original upward
+coordinate and vertical velocity throughout this part.
+Put $B=(R/N)^{1/3}$. The estimates $N\le C\sqrt F$ and
+$F\le CR$ from Section~\ref{sec:data} give $B\ge cR^{1/6}\to\infty$.
+For each nonzero horizontal wave vector $k$ use
+\[
+ y=Bz,\quad x=|k|/B,\quad W=B^2\widehat w_k/R,\quad
+ T_k=\widehat T_k,\quad A_x=-\partial_y^2+x^2,\quad
+ \xi=A_x W/x .
+\]
+Fourier coefficients are for the normalized horizontal integral.
+Both $W$ and $\xi$ vanish at $0,B$ by the boundary conditions and
+incompressibility. We have
+\begin{equation}
+ A_x\xi=x T_k,\quad
+ D_0=W'(0),\quad D_1=-W'(B),\quad
+ F^2=\frac{R^2}{2 B^2}\EE_0\sum_{k\ne0}(|D_0|^2+|D_1|^2).
+ \label{eq:modes}
+\end{equation}
+In the sum we use the pair of traces belonging to each mode.
+The sign of $D_1$ is immaterial for this formula.
+
+Define two nonnegative functions on the half-line by
+\begin{equation}
+ a(y)=k_0 y e^{-2\beta y},\qquad d(y)=t_0 y e^{-\gamma y},
+ \qquad
+ (k_0,\beta,t_0,\gamma)=(7/4,2/3,10,29/20).
+ \label{eq:weights}
+\end{equation}
+Use subscripts $0,1$ on the functions to mean evaluation at $y$
+and $B-y$, respectively. Put
+\begin{equation}
+ E_x=\int_0^B \left(|\xi|^2+(a_0+a_1)|T_k|^2
+                  +(d_0+d_1)\operatorname{Re}(\overline{T_k} W)\right)dy .
+ \label{eq:energy}
+\end{equation}
+A bar on a complex coefficient means complex conjugation.
+The last term can have either sign on one wave. Its integral summed
+over waves is small in stationary expectation. This permits a gain
+in controlling the plate traces.
+
+\begin{lemma}\label{lem:sum}
+The stationary mean satisfies
+\[
+      \frac12\EE_0 \sum_{k\ne0} E_x
+              \le\frac12+\frac{k_0}{16\beta^2}+o(1)
+              =\frac{191}{256}+o(1).
+\]
+\end{lemma}
+
+
+\begin{proof}
+Using \eqref{eq:modes} and integrating by parts gives
+$\int_0^B|\xi|^2=\int_0^B\overline{T_k}W$.
+After summation and averaging this contributes $1-1/N$ before
+the factor $1/2$. At any height the sum of $|T_k|^2$ over
+$k\ne0$ equals the horizontal variance, at most $1/4$
+because $0\le T\le1$. Use $\int_0^\infty a=k_0/(4\beta^2)$.
+Finally write $m(y)=\EE_0\ov T(y/B)$ for the mean in the new
+coordinate. The last identity in \eqref{eq:bud} yields
+\[
+     \EE_0\sum_{k\ne0}\overline{T_k} W
+             =\frac1B+\frac1N m'(y).
+\]
+Each of the two $d$ terms therefore contributes $O(B^{-1}+N^{-1})$
+by integration by parts, since $0\le m\le1$ and $d$ has bounded
+integral and total variation.
+\end{proof}
+
+\begin{lemma}[Two traces]\label{lem:traces}
+For all sufficiently large $B$, uniformly over $x>0$,
+$\xi,T_k$ as in \eqref{eq:modes} satisfy
+\begin{equation}
+ E_x\ge0,\qquad |D_0|^2+|D_1|^2\le(q_0+o(1))E_x,\qquad
+                         q_0=17/320 .
+ \label{eq:trace}
+\end{equation}
+Here $o(1)$ tends to zero as $B\to\infty$.
+\end{lemma}
+
+Combining these two lemmas with \eqref{eq:modes} proves
+Theorem~\ref{thm:stokes}, because $R^2/B^2=R^{4/3}N^{2/3}$.
+It remains to prove Lemma~\ref{lem:traces}.
+
+\subsection{Hilbert space estimate}
+In this section $\|\cdot\|$ denotes the $L^2$ norm, the corresponding
+direct sum norm or the induced operator norm. Write $A_{x,B}^{-1}$
+for the Dirichlet inverse on the finite interval.
+Use the maps
+\begin{equation}
+ v=(\sqrt{a_i}\,T_k)_{i=0,1},\quad
+ K_B=(K_{i,B})_{i=0,1},\qquad
+ K_{i,B}=\frac{d_i}{2\sqrt{a_i}}\,x A_{x,B}^{-1}.
+ \label{eq:stack}
+\end{equation}
+In particular the two copies share the same input. We have
+\[
+ E_x=\|\xi\|^2+\|v\|^2+2\operatorname{Re}(v,K_B\xi).
+\]
+We use scalar products linear in the second argument.
+
+
+For any such map $K$ with $\|K\|<1$ and corresponding energy $E$,
+we have $E\ge (1-\|K\|)(\|\xi\|^2+\|v\|^2)$ and
+\begin{equation}
+ |(h,\xi)+(g,v)|^2
+ \ \le\ E\left(\|h\|^2+\|l\|^2+
+               \frac{\|K^*l\|^2}{1-\|K\|^2}\right),\qquad l=g-Kh .
+ \label{eq:dual}
+\end{equation}
+Indeed the energy is the sum of $\|\xi+K^*v\|^2$ and
+$(v,(I-KK^*)v)$. Cauchy--Schwarz gives the bound with
+$(l,(I-KK^*)^{-1}l)$ in place of the last two terms. Use
+the geometric series and $\|(K^*K)^j\|\le\|K\|^{2j}$
+to obtain \eqref{eq:dual}.
+
+Let $A_x^{-1}$ act on the half-line with zero value at $0$, and put
+\[
+ K=\frac{d}{2\sqrt a}\,x A_x^{-1},\qquad
+ r=2(\gamma-\beta)=47/30 .
+\]
+For clarity, the kernels of $A_x^{-1}$ and $A_{x,B}^{-1}$ are
+denoted by $G,G_B$, respectively, at the current $x$. We have
+\begin{align}
+ x G(y,v)&=\tfrac12(e^{-x|y-v|}-e^{-x(y+v)}), \nonumber\\
+ 0\le x(G-G_B)(y,v)&\le\tfrac12 e^{-x(B-y)}e^{-x(B-v)}
+                                   \qquad(0\le y,v\le B).
+ \label{eq:green}
+\end{align}
+The boundary correction has the exact form
+\[
+   (G-G_B)(y,v)=G(B,v)\sinh(xy)/\sinh(xB).
+\]
+Since $\int_0^\infty (xG(y,v))^2\,dv=
+ [1-(1+2xy)e^{-2xy}]/(4x)$, the squared Hilbert--Schmidt norm of
+$K$ is
+\begin{equation}
+ \kappa(x)=\frac{t_0^2 x(3r+2x)}{4 k_0 r^2(2x+r)^3}<0.99 .
+ \label{eq:kappa}
+\end{equation}
+For comparison with the independent integral calculation, putting $v=r+2x$ gives $v^3-r^2v-4xr^2=4x^2(3r+2x)$. Thus
+\[
+\frac{t_0^2}{16k_0x}\left(\frac{1}{r^2}-\frac{1}{v^2}-\frac{4x}{v^3}\right)=\kappa(x).
+\]
+The formula follows by integrating with $d^2/(4a)$, with the rational
+inequality verified in Section~\ref{sec:cert}. In particular
+$\kappa(x)\to0$ as $x\to0$ or $x\to\infty$.
+The squared norm of each $K_{i,B}$ is at most $\kappa(x)$
+by kernel domination and reflection.
+
+
+\paragraph{Small horizontal frequencies.}
+We always have $\|K_B\|^2\le 2\kappa(x)$.
+The left trace is $(xP_B,\xi)$ where
+$P_B(y)=\sinh(x(B-y))/\sinh(xB)\le e^{-xy}$, and the right
+trace uses the reflection of this kernel. Thus the sum of squares
+is at most $x\|\xi\|^2$. Fix $\delta>0$ small enough that
+$2\kappa(x)\le 1/4$ and $2x\le q_0$ for $0<x<\delta$.
+The energy estimate preceding \eqref{eq:dual} proves the result
+on this range, even if $xB$ is small.
+
+\paragraph{Separation of the two plates for $x\ge\delta$.}
+We give the uniform estimates that allow passage to a half-line.
+For any $D>0$, the squared integral of the kernel of $K$ over
+$\{y>D\}\cup\{v>D\}$ is at most $C_\delta e^{-c_\delta D}$.
+In fact, on $y>D/2$ integrate the square of $xG$ first in $v$
+and use $d^2/a=(t_0^2/k_0)y e^{-r y}$. On $y\le D/2$, $v>D$
+use $xG\le e^{-\delta(v-y)}/2$.
+The same bound holds for $K_{0,B}$, extended by zero outside
+$[0,B]^2$. On $[0,B/2]^2$ their difference tends to zero in
+Hilbert--Schmidt norm by \eqref{eq:green}, uniformly in $x\ge\delta$.
+Consequently $K_{0,B}$ is within $o(1)$ of $K$ in operator norm
+after zero extension. The reflected statement holds for $K_{1,B}$
+in right plate coordinates.
+
+In particular $\|K_{0,B}K_{1,B}^*\|=o(1)$, as seen by truncating
+both kernels to the squares of side $B/3$ near their own plates.
+The two diagonal blocks of $K_B K_B^*$ have norms at most
+$\kappa(x)$. We obtain
+\begin{equation}
+ \|K_B\|^2\le\kappa(x)+o(1)
+                         \qquad (x\ge\delta).
+ \label{eq:KB}
+\end{equation}
+This also proves positivity of $E_x$ for all sufficiently large
+$B$. The error in replacing $(1-\|K_B\|^2)^{-1}$ by its upper
+bound $(1-\kappa(x))^{-1}+o(1)$ is uniform by \eqref{eq:kappa}.
+
+
+\subsection{Representatives of the traces}\label{sec:reps}
+On the half-line the trace uses the function $x e^{-xy}$.
+Take $u$ of the form \eqref{eq:trial} below, so $u/\sqrt a\in L^2$.
+For $\xi$ in the Dirichlet domain with $A_x\xi=xT_k$, we can use
+\begin{equation}
+ h=x e^{-xy}-A_xu,\qquad g=x u/\sqrt a
+ \label{eq:rep}
+\end{equation}
+as a representative in \eqref{eq:dual}. This follows by
+integration by parts. We will use such integration by parts only on
+a finite interval, with a cutoff. Define
+\begin{align}
+ \Gamma&=(1+d/2)u-\tfrac14 d\,y e^{-xy},&
+ l=g-Kh&=\frac{x}{\sqrt a}\Gamma,\nonumber\\
+ K^*l&=\frac{t_0 x^2}{2 k_0} A_x^{-1}
+              \big(e^{-(\gamma-2\beta)y}\Gamma\big) . &&
+ \label{eq:ell}
+\end{align}
+Indeed $A_x^{-1}e^{-xy}=y e^{-xy}/(2x)$.
+Section~\ref{sec:cert} proves the following assertion.
+
+\begin{lemma}[Half-line inequality]\label{lem:half}
+For every $x>0$ there exists a real function of the form
+\begin{equation}
+ u(y)=e^{-(x+\lambda)y}\sum_{j=1}^5 z_j y^j,\qquad \lambda=29/15 ,
+ \label{eq:trial}
+\end{equation}
+such that
+\begin{equation}
+       \|h\|^2+\|l\|^2+\frac{\|K^*l\|^2}{1-\kappa(x)}
+                                           \le q_0 .
+ \label{eq:half}
+\end{equation}
+The coefficients $z_j$ can be taken as rational functions of $x$
+without poles on $x>0$.
+\end{lemma}
+
+We now give the finite interval argument conditional only on this
+lemma. In the rest of Section~\ref{sec:mechanical}, a uniform error
+means uniform for all $x\ge\delta$ with $\delta$ fixed as above.
+The coefficients of $u$ in the lemma have at most polynomial
+growth at infinity. Hence for $y\ge1$ the functions $u,u',u''$,
+$x^2u$, $h$, $g$ and $l$ decay exponentially in $y$ uniformly.
+For $g,l$ we used $\lambda>\beta$ and $\gamma>\beta$.
+Every power of $x$ is absorbed by a fixed fraction of $e^{-xy}$
+when $x\ge\delta$ and $y\ge1$. Moreover $\|h\|,\|l\|,\|K^*l\|$
+are uniformly bounded by \eqref{eq:half}, and so is
+$\|g\|\le\|l\|+\|Kh\|$.
+
+
+Choose $u_B$ from \eqref{eq:trial} by multiplying by a smooth
+cutoff in $y/B$, equal to one up to $y=B/4$ and zero from
+$y=B/3$ onwards. Define
+\begin{equation}
+ h_0=xP_B-A_xu_B,\qquad
+ g_0=(x u_B/\sqrt{a_0},0),\qquad l_0=g_0-K_Bh_0 .
+ \label{eq:repleft}
+\end{equation}
+For clarity, with $\chi_B(y)=\chi(y/B)$ the commutator is
+\[
+ [A_x,\chi_B]u=-2B^{-1}\chi'(y/B)u'-B^{-2}\chi''(y/B)u .
+\]
+It has norm at most $C_\delta(B^{-1}+B^{-2}) e^{-c_\delta B}$ for $B\ge4$ by the preceding uniform bounds on $y\ge B/4$. The discarded tails of $A_xu$ and $xu/\sqrt a$ are $O_\delta(e^{-c_\delta B})$, with smaller $c_\delta>0$ if necessary.
+These give $D_0=(h_0,\xi)+(g_0,v)$ exactly, since the cutoff
+test is Dirichlet. After zero extension, $h_0$ and the first
+component of $g_0$ are within $o(1)$ in norm of $h,g$.
+In addition to the preceding tail estimates, use
+\[
+    0\le e^{-xy}-P_B(y)= e^{-xB}\frac{\sinh(xy)}{\sinh(xB)}
+       \le e^{-xB} e^{-x(B-y)} .
+\]
+The $L^2$ norm of $x$ times the last expression on $[0,B]$
+is at most $\sqrt{x/2}\,e^{-xB}$, uniformly small.
+
+By the kernel localization used for \eqref{eq:KB},
+$K_{1,B}h_0=o(1)$ in norm. Therefore $l_0$ is within $o(1)$ of
+$(l,0)$, and $K_B^*l_0$ is within $o(1)$ of $K^*l$.
+Here and below the comparison on a half-line uses zero extension.
+Also $K^*l$ has uniformly small tails, by the kernel estimate
+with $v>D$ and boundedness of $\|l\|$. In detail, $\|{\bf1}_{v>D}K^*l\|_2^2\le\|l\|_2^2\int_{v>D}\int_0^\infty |K(y,v)|^2\,dy\,dv\le C_\delta e^{-c_\delta D}$.
+All statements hold for $D_1$ upon reversing $y$ and switching
+the two components, giving $h_1,g_1,l_1$ for the right plate.
+
+For any complex numbers $\alpha_0,\alpha_1$ with
+$|\alpha_0|^2+|\alpha_1|^2=1$, use the representatives
+$\sum_i\alpha_i h_i$ and $\sum_i\alpha_i g_i$ in \eqref{eq:dual}.
+The squared norms of the combinations of $h_i,l_i,K_B^*l_i$
+equal respectively $\|h\|^2,\|l\|^2,\|K^*l\|^2$ up to $o(1)$.
+Indeed truncating to the respective halves of the interval makes
+the cross products zero and costs $o(1)$ in norm.
+By \eqref{eq:KB} and \eqref{eq:half} this proves
+\[
+ \left|\sum_{i=0}^1\overline{\alpha_i}D_i\right|^2
+                      \le (q_0+o(1))E_x.
+\]
+The supremum over $\alpha$ proves Lemma~\ref{lem:traces}
+without a factor of two from summing separate bounds.
+
+
+
+\section{An exact sign certificate}\label{sec:cert}
+Here we prove Lemma~\ref{lem:half} by finite polynomial tests.
+All the rational calculations are implemented in
+\texttt{verify.py} using only the Python standard library.
+We specify the tests so they can also be reproduced independently.
+
+\subsection{Quadratic form}
+Multiply the term $x e^{-xy}$ in $h$ and the term
+$-d y e^{-xy}/4$ in $\Gamma$ by an extra real parameter $z_0$.
+Define the real symmetric matrix $M$ in the variables
+$z=(z_0,\ldots,z_5)$ by
+\begin{equation}
+ z^\top M z=
+   \|h\|^2+\|l\|^2+\frac{\|K^*l\|^2}{1-\kappa(x)}-q_0 z_0^2
+ \label{eq:form}
+\end{equation}
+with these replacements and \eqref{eq:trial}.
+The last five rows and columns give a positive definite principal
+submatrix. Indeed the term $\|A_xu\|^2$ alone is positive for
+nonzero $u$ in the trial space. It follows that if $\det M<0$
+then the minimum at $z_0=1$ is negative by the Schur complement. Writing $C$ for this positive block and $b$ for the off-diagonal column, the minimizing vector is $-C^{-1}b$ and the minimum is $M_{00}-b^TC^{-1}b=\det M/\det C$. This is a pointwise argument for each $x>0$.
+The minimizing coefficients are rational with no pole on $x>0$,
+since the entries are rational there and that principal submatrix
+is nonsingular. This proves the lemma once we verify the signs.
+
+\paragraph{Entries.}
+Use the basis $Y_{a,i}=y^i e^{-(x+a)y}$. For $1\le j\le5$,
+the coefficients of $z_j$ in $h,\Gamma$ are, respectively,
+\begin{align*}
+ &(\lambda^2+2x\lambda)Y_{\lambda,j}
+       -2j(x+\lambda)Y_{\lambda,j-1}
+       +j(j-1)Y_{\lambda,j-2},\\
+ &Y_{\lambda,j}+(t_0/2)Y_{\lambda+\gamma,j+1}.
+\end{align*}
+Omit the zero term at $j=1$. The coefficients of $z_0$ are
+$xY_{0,0}$ and $-(t_0/4)Y_{\gamma,2}$.
+For the first two norms in \eqref{eq:form}, the products of
+basis functions for $h$ and $\Gamma$ are thus integrated with
+the respective factors
+\[
+  \frac{(i+j)!}{(2x+a+b)^{i+j+1}},\qquad
+  \frac{x^2}{k_0}\frac{(i+j-1)!}{(2x+a+b-2\beta)^{i+j}}
+\]
+for basis indices $(a,i),(b,j)$. The first diagonal term from $h$
+is simply $x/2$.
+
+
+For the third norm one needs the Gram matrix of the Dirichlet
+inverse acting on exponential polynomials. For $p,q>0$,
+\[
+ (A_x^{-1}e^{-py},A_x^{-1}e^{-qy})
+   =\frac{(x+p)^{-1}+(x+q)^{-1}}
+              {2x(x+p)(x+q)(p+q)} .
+\]
+This follows by integrating the product using
+$A_x^{-1}e^{-py}=(e^{-py}-e^{-xy})/(x^2-p^2)$ with removable
+values taken by continuity. Differentiate using
+$(-\partial_p)^i(-\partial_q)^j$ at fixed $x$. The result is
+\begin{align}
+ &\frac{i!j!}{2x}\sum_{\ell=0}^i\sum_{m=0}^j
+ \binom{i+j-\ell-m}{i-\ell}
+       \frac{1}{(p+q)^{i+j-\ell-m+1}} \nonumber\\[-3pt]
+ &\hspace{15mm}\cdot
+ \left(\frac{\ell+1}{(x+p)^{\ell+2}(x+q)^{m+1}}
+       +\frac{m+1}{(x+p)^{\ell+1}(x+q)^{m+2}}\right).
+ \label{eq:gram}
+\end{align}
+Use this with $p=x+a+\gamma-2\beta$, $q=x+b+\gamma-2\beta$
+for the two basis functions in $\Gamma$, and multiply by
+$(t_0x^2/(2k_0))^2/(1-\kappa(x))$. This gives precisely the
+last norm contribution by \eqref{eq:ell}.
+
+\subsection{Polynomial sign checks}
+Set $X=120x$ and define the polynomials in $X$
+\[
+ Q_d=4k_0 r^2(2x+r)^3,\qquad
+ Q=Q_d-t_0^2 x(3r+2x).
+\]
+The first sign check is $P_1=Q-Q_d/100>0$, proving
+\eqref{eq:kappa}. Clear the denominators in $M$ by
+\begin{equation}
+ D(X)=Q(X)\prod_{(a,j)\in\mathcal S}(X+a)^j,
+ \label{eq:den}
+\end{equation}
+where the list $\mathcal S$ is
+\begin{align*}
+ &(94,7),\ (116,6),\ (123,13),\ (152,10),\ (188,5),\\
+ &(210,15),\ (217,8),\ (232,11),\ (239,11),\ (246,11),\\
+ &(304,9),\ (326,12),\ (333,12),\ (420,13).
+\end{align*}
+These exponents are the largest denominator multiplicities
+among the summands, adding multiplicities of identical factors
+within each summand. This is one common positive multiplier for
+every entry. A further common positive rational constant can be
+used to make the coefficients integers.
+
+
+The second sign check is $P_2=-\det(D M)>0$.
+The largest degree among the entries of $D M$ is 147.
+Here is the full sign test for a polynomial $P$ of degree $n$.
+Check that the coefficients of $P(256+t)$ are nonnegative and
+the constant term is positive. For each remaining interval
+$[a,b]$, check that the coefficients of
+\[
+ (1+t)^n P\left(a+\frac{(b-a)t}{1+t}\right)
+\]
+are nonnegative with positive first and last coefficients.
+One can also use the stronger sufficient test of nonnegative
+coefficients with positive constant for $P(a+t)$.
+The following calculations succeed with no subdivision beyond
+the indicated intervals.
+\[
+ \begin{array}{c|r|l|l}
+      & n & [a,b]\text{ tested} & \text{tail}\\ \hline
+ P_1&3&[0,32],\ [32,64],\ [64,128],\ [128,256]&[256,\infty)\\
+ P_2&861&[0,256]&[256,\infty)
+ \end{array}
+\]
+These tests certify strict positivity and prove Lemma~\ref{lem:half}.
+In the program the transformed coefficients can be computed in
+reverse order by starting from the coefficients $c_i$ of $P(a+t)$
+and expanding $\sum_{i=0}^n c_i(b-a)^i(1+t)^{n-i}$.
+The determinant uses Laplace expansion along the last row, keeping
+each minor with the first $j$ rows and a set of $j$ columns once.
+
+\subsection{Numerical enclosures for the heat profile}
+For the $j$th summand $S_j$ of $r_*$ without the
+prefactor, $j\ge1$, the second difference of $\sqrt v$ gives
+\[
+ \frac1{4(2j+2)^{3/2}}\le S_j\le\frac1{4(2j)^{3/2}}.
+\]
+Indeed the second derivative with reversed sign is integrated
+with a triangular weight of mass one. After summing and comparing
+with integrals the remainder from $j=m$ onwards lies between
+$1/(4\sqrt{2(m+1)})$ and $1/(4\sqrt{2(m-1)})$. The script uses
+$m=50000$ and bounds each square root by adjacent multiples of
+$10^{-18}$ via integer square roots. It encloses $\pi$ by the
+alternating series for $16\arctan(1/5)-4\arctan(1/239)$.
+Checking powers with rational arithmetic yields
+\begin{align*}
+ 0.8578046&<r_*<0.8578048,\qquad
+ 0.4608855<q_*<0.4608856,\\
+ 0.1498785&<\left(\sqrt{q_0\cdot191/256}\ q_*^2\right)^{3/5}
+                                           <0.1498786 .
+\end{align*}
+These are enclosures of the constants in the bounds. They do not
+give lower bounds on the flux in the original equations.
+
+

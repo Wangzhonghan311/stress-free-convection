@@ -1,0 +1,42 @@
+\input{preamble}
+\hypersetup{pdfauthor={Zhonghan Wang}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Heat transport in stress-free Rayleigh--B\'enard\\[4pt] convection at infinite Prandtl number\par}
+\medskip
+{\large Zhonghan Wang\par}
+\end{center}
+\begin{abstract}
+We study heat transport between isothermal stress-free plates at infinite Prandtl number. For smooth steady two-dimensional solutions with zero mean horizontal velocity we prove $Nu=o(Ra^{2/5})$ uniformly in the horizontal period. A rescaled limit with positive wall flux would require accessible unbounded streamlines. We use these streamlines to select regions whose curvature energy must vanish, although they contain a positive density of cells with nonzero energy. For time-dependent solutions in two and three dimensions we prove $\limsup_{Ra\to\infty} Nu/Ra^{2/5}<0.1498786$ for the long-time Nusselt number, uniformly in the periods and initial data. This second argument uses heat profiles along trajectories on the plates and an estimate for the Stokes response.
+\end{abstract}
+
+\section*{Two questions at the same scale}
+In a horizontally periodic layer of unit height, $Nu$ measures the ratio of vertical heat transport to conduction alone. The free-slip boundary condition leaves the tangential velocity on each plate unconstrained in magnitude. How much heat can the resulting wall motion transport as the Rayleigh number $Ra$ grows?
+
+Whitehead and Doering obtained bounds with exponent $5/12$ for two-dimensional stress-free convection and for infinite-Prandtl convection in three dimensions \cite{wd1,wd2}. Ding, Jin, Li and Wen \cite{ding} obtained exponent $2/5$ in both settings, with the planar estimate uniform in the Prandtl number. Here we fix infinite Prandtl number and ask whether steady plane flows can saturate this scale, and how small a coefficient can be proved when the flow varies in time. Work on steady rolls \cite{rolls,high} motivates allowing the horizontal wavelength to vary with $Ra$. Our steady estimate covers arbitrary smooth solutions in its class, without a prescribed roll geometry.
+
+Part I treats the first question by a contradiction argument on a half-plane. Horizontal stationarity there comes from random translation of a steady solution. Part II starts afresh with the evolution problem. It takes the long-time upper limit at fixed parameters before estimating the high-Rayleigh-number limit. The arguments give neither a fixed power saving in Part I nor a $3/8$ bound in general.
+
+\clearpage
+\section*{\color{sea}Part I. Steady plane flows}
+\noindent\textbf{Steady theorem.} Let $\mathcal S(R)$ consist of the smooth, horizontally periodic, steady solutions in two dimensions specified below, with arbitrary period and zero mean horizontal velocity. Then
+\[
+\lim_{R\to\infty}\ \sup_{\mathcal S(R)}\frac{Nu}{R^{2/5}}=0.
+\]
+\input{steady}
+\clearpage
+\section*{\color{sea}Part II. Heat transport along wall trajectories}
+\renewcommand{\theequation}{II.\arabic{equation}}
+\input{wall}
+\section*{Reproducibility}
+The \href{https://github.com/Wangzhonghan311/stress-free-convection/tree/v1.0.0/checks}{accompanying Python programs} check finite identities, polynomial inequalities and numerical bounds. An independent fraction-free calculation compares the polynomial determinant at 883 distinct arguments, exceeding its degree bound of 882. The compactness and geometric arguments are analytic. The programs do not verify the continuum theorems.
+\section*{Author contributions and AI use}
+Zhonghan Wang directed the research, selected the questions and made the decisions at each stage. He reviewed and understood the proofs and takes responsibility for this work. OpenAI Codex assisted with literature searches, derivations, drafting, programming and computational checks. Google Gemini was used to review the mathematical arguments.
+\small\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\bibitem{wd1} J. P. Whitehead and C. R. Doering, Ultimate state of two-dimensional Rayleigh--B\'enard convection between free-slip fixed-temperature boundaries, \emph{Phys. Rev. Lett.} \textbf{106} (2011), 244501.
+\bibitem{wd2} J. P. Whitehead and C. R. Doering, Rigid bounds on heat transport by a fluid between slippery boundaries, \emph{J. Fluid Mech.} \textbf{707} (2012), 241--259.
+\bibitem{ding} Z. Ding, X. Jin, H. Li and B. Wen, Rigorous $Ra^{2/5}$ bound on heat transport in stress-free Rayleigh--B\'enard convection, \href{https://arxiv.org/abs/2612.03184v2}{arXiv:2612.03184v2}, equations (4) and (8).
+\bibitem{rolls} B. Wen, D. Goluskin, M. LeDuc, G. P. Chini and C. R. Doering, Steady Rayleigh--B\'enard convection between stress-free boundaries, \emph{J. Fluid Mech.} \textbf{905} (2020), R4.
+\bibitem{high} B. Wen, A. Takla, D. Goluskin and G. P. Chini, Steady Rayleigh--B\'enard convection: strongly nonlinear high-wavenumber rolls, \href{https://arxiv.org/abs/2212.05407v2}{arXiv:2212.05407v2}.
+\end{thebibliography}
+\end{document}
